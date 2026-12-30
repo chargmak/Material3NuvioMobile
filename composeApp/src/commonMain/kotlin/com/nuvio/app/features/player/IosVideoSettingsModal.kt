@@ -246,9 +246,9 @@ private fun <T> OptionGroup(
                         .fillMaxWidth()
                         .clickable { onSelect(option) },
                     color = if (isSelected) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                        MaterialTheme.colorScheme.secondaryContainer
                     } else {
-                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                        MaterialTheme.colorScheme.surfaceContainerHigh
                     },
                     shape = RoundedCornerShape(12.dp),
                 ) {

@@ -305,9 +305,9 @@ private fun ContinueWatchingStyleOption(
             .fillMaxWidth()
             .clickable(onClick = onClick),
         color = if (selected) {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+            MaterialTheme.colorScheme.secondaryContainer
         } else {
-            MaterialTheme.colorScheme.surface
+            MaterialTheme.colorScheme.surfaceContainer
         },
         shape = RoundedCornerShape(12.dp),
     ) {
@@ -347,7 +347,7 @@ private fun ContinueWatchingStyleOption(
             Text(
                 text = stringResource(style.labelRes),
                 style = if (isTablet) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelMedium,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

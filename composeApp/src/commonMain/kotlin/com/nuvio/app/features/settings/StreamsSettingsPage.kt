@@ -424,13 +424,6 @@ private fun BadgeUrlManagerDialog(
             minLines = 2,
             maxLines = 4,
             enabled = !isImporting,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = tokens.colors.borderFocus.copy(alpha = tokens.opacity.strong),
-                unfocusedBorderColor = tokens.colors.borderDefault.copy(alpha = tokens.opacity.medium),
-                focusedContainerColor = tokens.colors.surface,
-                unfocusedContainerColor = tokens.colors.surface,
-                disabledContainerColor = tokens.colors.surface,
-            ),
         )
         Row(
             modifier = Modifier.fillMaxWidth(),

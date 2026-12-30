@@ -1,6 +1,7 @@
 package com.nuvio.app.core.ui
 
-import androidx.compose.foundation.background
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -56,8 +57,17 @@ fun NuvioDropdownChip(
 
     Row(
         modifier = modifier
-            .clip(tokens.shapes.compactCard)
-            .background(tokens.colors.surface)
+            .heightIn(min = FilterChipDefaults.Height)
+            .clip(FilterChipDefaults.shape)
+            .border(
+                width = tokens.borders.thin,
+                color = if (enabled) {
+                    MaterialTheme.colorScheme.outlineVariant
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = tokens.opacity.pressed)
+                },
+                shape = FilterChipDefaults.shape,
+            )
             .then(
                 if (enabled) {
                     Modifier.clickable { isSheetVisible = true }
@@ -65,14 +75,15 @@ fun NuvioDropdownChip(
                     Modifier
                 },
             )
-            .padding(horizontal = NuvioTokens.Space.s12, vertical = tokens.components.chipVerticalPadding),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s6),
+            .padding(start = NuvioTokens.Space.s16, end = NuvioTokens.Space.s8)
+            .padding(vertical = NuvioTokens.Space.s6),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,
-            color = if (enabled) tokens.colors.textPrimary else tokens.colors.textDisabled,
+            color = if (enabled) tokens.colors.textSecondary else tokens.colors.textDisabled,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = if (fillWidth) Modifier.weight(1f) else Modifier,
@@ -81,7 +92,7 @@ fun NuvioDropdownChip(
             imageVector = Icons.Rounded.KeyboardArrowDown,
             contentDescription = null,
             modifier = Modifier.size(NuvioTokens.Icon.sm + NuvioTokens.Space.s2),
-            tint = if (enabled) tokens.colors.textMuted else tokens.colors.borderDefault,
+            tint = if (enabled) tokens.colors.textMuted else tokens.colors.textDisabled,
         )
     }
 
@@ -154,7 +165,7 @@ private fun NuvioDropdownOptionsSheet(
                                 Icon(
                                     imageVector = Icons.Rounded.Check,
                                     contentDescription = null,
-                                    tint = tokens.colors.accent,
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     modifier = Modifier.size(tokens.icons.md),
                                 )
                             }

@@ -396,7 +396,7 @@ private fun WidePersonDetailContent(
             modifier = Modifier
                 .width(1.dp)
                 .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+                .background(MaterialTheme.colorScheme.outlineVariant),
         )
 
         Column(
@@ -506,8 +506,8 @@ private fun PersonIdentitySidebar(
                     .then(avatarSharedElementModifier)
                     .size(148.dp)
                     .clip(CircleShape)
-                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.40f), CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
                 if (!avatarUrl.isNullOrBlank()) {
@@ -531,7 +531,7 @@ private fun PersonIdentitySidebar(
             Text(
                 text = person.name,
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                     lineHeight = 34.sp,
                 ),
@@ -561,7 +561,7 @@ private fun PersonIdentitySidebar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+                    .background(MaterialTheme.colorScheme.outlineVariant),
             )
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 SidebarLabel(text = stringResource(Res.string.person_detail_biography))
@@ -666,7 +666,7 @@ private fun HeroSection(
                 .then(avatarSharedElementModifier)
                 .size(avatarSize)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center,
         ) {
             if (!avatarUrl.isNullOrBlank()) {
@@ -986,7 +986,7 @@ private fun WidePersonDetailSkeleton(
                     modifier = Modifier
                         .then(avatarSharedElementModifier)
                         .size(148.dp)
-                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.40f), CircleShape)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                         .skeleton(CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1010,7 +1010,7 @@ private fun WidePersonDetailSkeleton(
             Text(
                 text = personName,
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                     lineHeight = 34.sp,
                 ),
@@ -1032,7 +1032,7 @@ private fun WidePersonDetailSkeleton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+                    .background(MaterialTheme.colorScheme.outlineVariant),
             )
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SkeletonLine(
@@ -1049,7 +1049,7 @@ private fun WidePersonDetailSkeleton(
             modifier = Modifier
                 .width(1.dp)
                 .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+                .background(MaterialTheme.colorScheme.outlineVariant),
         )
 
         Column(

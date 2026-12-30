@@ -270,7 +270,7 @@ internal fun MessageRow(
                 text = stringResource(Res.string.party_chat_not_sent),
                 modifier = Modifier
                     .padding(top = 4.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable { PartyChat.retry(message.key) }
                     .padding(horizontal = 4.dp, vertical = 2.dp),
                 style = MaterialTheme.typography.labelSmall,
@@ -506,8 +506,8 @@ internal fun PartyTabs(
                 .offset { IntOffset(offset.roundToPx(), 0) }
                 .width(segment)
                 .fillMaxHeight()
-                .clip(RoundedCornerShape(9.dp))
-                .background(tokens.colors.textPrimary.copy(alpha = 0.12f)),
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.secondaryContainer),
         )
         Row(modifier = Modifier.fillMaxSize()) {
             PartyTab(
@@ -534,12 +534,12 @@ private fun RowScope.PartyTab(
     onClick: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val color by animateColorAsState(if (selected) tokens.colors.textPrimary else tokens.colors.textSecondary)
+    val color by animateColorAsState(if (selected) MaterialTheme.colorScheme.onSecondaryContainer else tokens.colors.textSecondary)
     Row(
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()
-            .clip(RoundedCornerShape(9.dp))
+            .clip(CircleShape)
             .clickable(onClick = onClick),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -547,7 +547,6 @@ private fun RowScope.PartyTab(
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             color = color,
         )
         UnreadBadge(

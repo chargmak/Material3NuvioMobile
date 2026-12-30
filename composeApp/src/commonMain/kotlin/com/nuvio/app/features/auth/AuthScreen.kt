@@ -1,5 +1,11 @@
 package com.nuvio.app.features.auth
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -112,23 +118,23 @@ import nuvio.composeapp.generated.resources.compose_auth_terms_prefix
 import nuvio.composeapp.generated.resources.compose_auth_welcome_back
 import org.jetbrains.compose.resources.stringResource
 
-internal val AuthTextPrimary = Color(0xFFF5F7F8)
-internal val AuthTextSecondary = Color(0xFF969CA3)
-private val AuthTextMuted = Color(0xFF6E7178)
-private val AuthPrimaryButtonBackground = Color(0xFFF5F5F5)
-private val AuthPrimaryButtonText = Color(0xFF111111)
-internal val AuthFieldBackground = Color.White.copy(alpha = 0.04f)
-private val AuthFieldBackgroundMobile = Color.White.copy(alpha = 0.035f)
-internal val AuthFieldBorder = Color.White.copy(alpha = 0.08f)
-private val AuthPaneBackground = Color.White.copy(alpha = 0.022f)
-private val AuthPaneBorder = Color.White.copy(alpha = 0.07f)
-private val AuthDividerColor = Color.White.copy(alpha = 0.10f)
-private val AuthSecondaryButtonBackground = Color.White.copy(alpha = 0.05f)
-private val AuthSecondaryButtonBorder = Color.White.copy(alpha = 0.09f)
+internal val AuthTextPrimary: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = MaterialTheme.colorScheme.onSurface
+
+internal val AuthTextSecondary: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = MaterialTheme.colorScheme.onSurfaceVariant
+
+internal val AuthFieldBackground: Color
+    @Composable
+    @ReadOnlyComposable
+    get() = MaterialTheme.colorScheme.surfaceContainerHigh
 
 private data class AuthFormMetrics(
     val fieldHeight: Dp,
-    val fieldHorizontalPadding: Dp,
     val iconSize: Dp,
     val passwordIconSize: Dp,
     val primaryTop: Dp,
@@ -137,35 +143,30 @@ private data class AuthFormMetrics(
     val dividerTop: Dp,
     val secondaryTop: Dp,
     val secondaryHeight: Dp,
-    val fieldBackground: Color,
 )
 
 private val MobileAuthFormMetrics = AuthFormMetrics(
     fieldHeight = 56.dp,
-    fieldHorizontalPadding = 16.dp,
-    iconSize = 19.dp,
-    passwordIconSize = 20.dp,
+    iconSize = 24.dp,
+    passwordIconSize = 24.dp,
     primaryTop = 22.dp,
-    primaryHeight = 54.dp,
+    primaryHeight = 56.dp,
     toggleTop = 18.dp,
     dividerTop = 28.dp,
     secondaryTop = 24.dp,
-    secondaryHeight = 54.dp,
-    fieldBackground = AuthFieldBackgroundMobile,
+    secondaryHeight = 56.dp,
 )
 
 private val LargeAuthFormMetrics = AuthFormMetrics(
     fieldHeight = 58.dp,
-    fieldHorizontalPadding = 18.dp,
-    iconSize = 20.dp,
-    passwordIconSize = 21.dp,
+    iconSize = 24.dp,
+    passwordIconSize = 24.dp,
     primaryTop = 24.dp,
     primaryHeight = 56.dp,
     toggleTop = 18.dp,
     dividerTop = 30.dp,
     secondaryTop = 26.dp,
     secondaryHeight = 56.dp,
-    fieldBackground = AuthFieldBackground,
 )
 
 private fun largeAuthScale(screenWidth: Dp): Float =
@@ -173,9 +174,8 @@ private fun largeAuthScale(screenWidth: Dp): Float =
 
 private fun largeAuthFormMetrics(scale: Float): AuthFormMetrics = LargeAuthFormMetrics.copy(
     fieldHeight = 58.dp * scale,
-    fieldHorizontalPadding = 18.dp * scale,
-    iconSize = 20.dp * scale,
-    passwordIconSize = 21.dp * scale,
+    iconSize = 24.dp * scale,
+    passwordIconSize = 24.dp * scale,
     primaryTop = 24.dp * scale,
     primaryHeight = 56.dp * scale,
     toggleTop = 18.dp * scale,
@@ -244,7 +244,7 @@ fun AuthScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(MaterialTheme.colorScheme.surface)
             .pointerInput(emailFieldBounds, passwordFieldBounds) {
                 awaitEachGesture {
                     val down = awaitFirstDown(
@@ -269,7 +269,11 @@ fun AuthScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .authGradientBackground(largeScreen = largeScreen),
+                    .authGradientBackground(
+                        largeScreen = largeScreen,
+                        glow = MaterialTheme.colorScheme.primaryContainer,
+                        surface = MaterialTheme.colorScheme.surface,
+                    ),
             ) {
                 if (largeScreen) {
                     val largeScale = largeAuthScale(screenWidth)
@@ -544,7 +548,7 @@ private fun AuthLargeLayout(
             Text(
                 text = stringResource(Res.string.compose_auth_tagline),
                 modifier = Modifier.widthIn(max = 440.dp * scale),
-                style = MaterialTheme.typography.displayLarge.copy(
+                style = MaterialTheme.typography.displaySmall.copy(
                     color = AuthTextPrimary,
                     fontSize = (40f * scale).sp,
                     lineHeight = (45f * scale).sp,
@@ -568,15 +572,7 @@ private fun AuthLargeLayout(
             modifier = Modifier
                 .width(formPaneWidth)
                 .fillMaxHeight()
-                .background(AuthPaneBackground)
-                .drawBehind {
-                    drawLine(
-                        color = AuthPaneBorder,
-                        start = Offset(0f, 0f),
-                        end = Offset(0f, size.height),
-                        strokeWidth = 1.dp.toPx(),
-                    )
-                },
+                .background(MaterialTheme.colorScheme.surfaceContainerLow),
             contentAlignment = Alignment.Center,
         ) {
             Column(
@@ -830,7 +826,7 @@ private fun AuthForm(
             text = stringResource(Res.string.compose_auth_store_locally),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = AuthTextMuted,
+                color = AuthTextSecondary,
                 fontSize = (13f * scale).sp,
                 lineHeight = (18f * scale).sp,
                 fontWeight = FontWeight.Normal,
@@ -864,7 +860,7 @@ private fun AuthTermsAcknowledgement(
             text = stringResource(Res.string.compose_auth_terms_link),
             modifier = Modifier.clickable(onClick = onTermsClick),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = AuthTextPrimary,
+                color = MaterialTheme.colorScheme.primary,
                 fontSize = (13f * scale).sp,
                 lineHeight = (18f * scale).sp,
                 fontWeight = FontWeight.SemiBold,
@@ -888,83 +884,55 @@ private fun AuthTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
-    val shape = RoundedCornerShape(14.dp)
-    Row(
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
         modifier = modifier
             .fillMaxWidth()
-            .height(metrics.fieldHeight)
-            .background(metrics.fieldBackground, shape)
-            .border(1.dp, AuthFieldBorder, shape)
-            .padding(horizontal = metrics.fieldHorizontalPadding),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(metrics.iconSize),
-            tint = AuthTextMuted,
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            singleLine = true,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(
-                color = AuthTextPrimary,
-                fontSize = (16f * scale).sp,
-                lineHeight = (22f * scale).sp,
-                fontWeight = FontWeight.Normal,
-            ),
-            cursorBrush = SolidColor(AuthTextPrimary),
-            visualTransformation = if (isPassword && !passwordVisible) {
-                PasswordVisualTransformation()
-            } else {
-                VisualTransformation.None
-            },
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            decorationBox = { innerTextField ->
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    if (value.isEmpty()) {
-                        Text(
-                            text = placeholder,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                color = AuthTextMuted,
-                                fontSize = (16f * scale).sp,
-                                lineHeight = (22f * scale).sp,
-                                fontWeight = FontWeight.Normal,
-                            ),
-                        )
-                    }
-                    innerTextField()
+            .heightIn(min = metrics.fieldHeight),
+        singleLine = true,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
+            fontSize = (16f * scale).sp,
+            lineHeight = (24f * scale).sp,
+        ),
+        placeholder = {
+            Text(
+                text = placeholder,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = (16f * scale).sp,
+                    lineHeight = (24f * scale).sp,
+                ),
+            )
+        },
+        leadingIcon = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(metrics.iconSize),
+            )
+        },
+        trailingIcon = if (isPassword) {
+            {
+                IconButton(onClick = onPasswordVisibilityToggle) {
+                    Icon(
+                        imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff
+                        else Icons.Rounded.Visibility,
+                        contentDescription = null,
+                        modifier = Modifier.size(metrics.passwordIconSize),
+                    )
                 }
-            },
-        )
-        if (isPassword) {
-            Spacer(modifier = Modifier.width(12.dp))
-            Box(
-                modifier = Modifier
-                    .size(30.dp)
-                    .clip(RoundedCornerShape(15.dp))
-                    .clickable(onClick = onPasswordVisibilityToggle),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff
-                    else Icons.Rounded.Visibility,
-                    contentDescription = null,
-                    modifier = Modifier.size(metrics.passwordIconSize),
-                    tint = AuthTextSecondary,
-                )
             }
-        }
-    }
+        } else {
+            null
+        },
+        visualTransformation = if (isPassword && !passwordVisible) {
+            PasswordVisualTransformation()
+        } else {
+            VisualTransformation.None
+        },
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+    )
 }
 
 @Composable
@@ -982,31 +950,27 @@ internal fun AuthPrimaryButton(
             .fillMaxWidth()
             .height(height),
         enabled = enabled,
-        shape = RoundedCornerShape(16.dp),
         contentPadding = PaddingValues(0.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = AuthPrimaryButtonBackground,
-            contentColor = AuthPrimaryButtonText,
-            disabledContainerColor = if (isLoading) {
-                AuthPrimaryButtonBackground
-            } else {
-                AuthPrimaryButtonBackground.copy(alpha = 0.45f)
-            },
-            disabledContentColor = AuthPrimaryButtonText.copy(alpha = 0.55f),
-        ),
+        colors = if (isLoading) {
+            ButtonDefaults.buttonColors(
+                disabledContainerColor = MaterialTheme.colorScheme.primary,
+                disabledContentColor = MaterialTheme.colorScheme.onPrimary,
+            )
+        } else {
+            ButtonDefaults.buttonColors()
+        },
     ) {
         if (isLoading) {
             NuvioLoadingIndicator(
                 modifier = Modifier.size(20.dp * scale),
-                color = AuthPrimaryButtonText,
+                color = MaterialTheme.colorScheme.onPrimary,
             )
         } else {
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontSize = (16f * scale).sp,
-                    lineHeight = (22f * scale).sp,
-                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = (24f * scale).sp,
                 ),
             )
         }
@@ -1054,7 +1018,7 @@ private fun AuthModeToggle(
                 else stringResource(Res.string.compose_auth_sign_up),
                 modifier = Modifier.clickable(onClick = onToggleAuthMode),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = AuthTextPrimary,
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = (14f * scale).sp,
                     lineHeight = (20f * scale).sp,
                     fontWeight = FontWeight.SemiBold,
@@ -1074,13 +1038,13 @@ private fun AuthDivider(scale: Float) {
             modifier = Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(AuthDividerColor),
+                .background(MaterialTheme.colorScheme.outlineVariant),
         )
         Text(
             text = stringResource(Res.string.compose_auth_or_separator).trim(),
             modifier = Modifier.padding(horizontal = 16.dp),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = AuthTextMuted,
+                color = AuthTextSecondary,
                 fontSize = (13f * scale).sp,
                 lineHeight = (18f * scale).sp,
                 fontWeight = FontWeight.Normal,
@@ -1090,7 +1054,7 @@ private fun AuthDivider(scale: Float) {
             modifier = Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(AuthDividerColor),
+                .background(MaterialTheme.colorScheme.outlineVariant),
         )
     }
 }
@@ -1103,35 +1067,30 @@ internal fun AuthSecondaryButton(
     scale: Float,
     onClick: () -> Unit,
 ) {
-    Button(
+    OutlinedButton(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .height(height),
         enabled = enabled,
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, AuthSecondaryButtonBorder),
         contentPadding = PaddingValues(0.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = AuthSecondaryButtonBackground,
-            contentColor = AuthTextPrimary,
-            disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f),
-            disabledContentColor = AuthTextPrimary.copy(alpha = 0.55f),
-        ),
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.titleMedium.copy(
                 fontSize = (15f * scale).sp,
-                lineHeight = (21f * scale).sp,
-                fontWeight = FontWeight.Medium,
+                lineHeight = (24f * scale).sp,
             ),
             textAlign = TextAlign.Center,
         )
     }
 }
 
-private fun Modifier.authGradientBackground(largeScreen: Boolean): Modifier = drawWithCache {
+private fun Modifier.authGradientBackground(
+    largeScreen: Boolean,
+    glow: Color,
+    surface: Color,
+): Modifier = drawWithCache {
     val angleDegrees = if (largeScreen) 122.0 else 148.0
     val angleRadians = angleDegrees * PI / 180.0
     val directionX = sin(angleRadians).toFloat()
@@ -1146,29 +1105,13 @@ private fun Modifier.authGradientBackground(largeScreen: Boolean): Modifier = dr
         x = center.x + directionX * halfLength,
         y = center.y + directionY * halfLength,
     )
-    val colorStops = if (largeScreen) {
-        arrayOf(
-            0f to Color(0xFF21113B),
-            0.14f to Color(0xFF21113B),
-            0.26f to Color(0xFF1A0E2F),
-            0.36f to Color(0xFF130A23),
-            0.48f to Color(0xFF0A060F),
-            0.60f to Color(0xFF050408),
-            0.70f to Color.Black,
-            1f to Color.Black,
-        )
-    } else {
-        arrayOf(
-            0f to Color(0xFF21113B),
-            0.12f to Color(0xFF21113B),
-            0.24f to Color(0xFF1A0E2F),
-            0.34f to Color(0xFF130A23),
-            0.44f to Color(0xFF0A060F),
-            0.58f to Color(0xFF050408),
-            0.64f to Color.Black,
-            1f to Color.Black,
-        )
-    }
+    val colorStops = arrayOf(
+        0f to lerp(surface, glow, 0.5f),
+        0.14f to lerp(surface, glow, 0.45f),
+        0.36f to lerp(surface, glow, 0.2f),
+        (if (largeScreen) 0.70f else 0.62f) to surface,
+        1f to surface,
+    )
     val brush = Brush.linearGradient(
         colorStops = colorStops,
         start = start,

@@ -134,7 +134,7 @@ private fun CollectionFolderCard(
                 ),
             shape = shapeCorner,
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface,
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
             elevation = CardDefaults.cardElevation(
                 defaultElevation = 2.dp,

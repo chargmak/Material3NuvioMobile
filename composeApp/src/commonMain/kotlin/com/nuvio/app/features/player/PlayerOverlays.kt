@@ -83,16 +83,11 @@ internal fun GestureFeedbackPill(
     feedback: GestureFeedbackState,
     modifier: Modifier = Modifier,
 ) {
-    val backgroundColor = if (feedback.isDanger) {
-        Color(0xFF5D1F1F).copy(alpha = 0.88f)
-    } else {
-        Color.Black.copy(alpha = 0.75f)
-    }
-    val iconBackgroundColor = if (feedback.isDanger) {
-        Color(0xFFFF8A80).copy(alpha = 0.22f)
-    } else {
-        Color.White.copy(alpha = 0.15f)
-    }
+    val colors = MaterialTheme.colorScheme
+    val backgroundColor = (if (feedback.isDanger) colors.errorContainer else colors.surfaceContainerHigh)
+        .copy(alpha = 0.92f)
+    val iconBackgroundColor = if (feedback.isDanger) colors.error else colors.secondaryContainer
+    val contentColor = if (feedback.isDanger) colors.onErrorContainer else colors.onSurface
     val icon = when (feedback.icon) {
         GestureFeedbackIcon.Speed -> Icons.Rounded.Speed
         GestureFeedbackIcon.Brightness -> Icons.Rounded.Brightness6
@@ -101,7 +96,7 @@ internal fun GestureFeedbackPill(
         GestureFeedbackIcon.SeekForward -> Icons.Rounded.FastForward
         GestureFeedbackIcon.SeekBackward -> Icons.Rounded.FastRewind
     }
-    val iconTint = if (feedback.isDanger) Color(0xFFFFC1C1) else Color.White
+    val iconTint = if (feedback.isDanger) colors.onError else colors.onSecondaryContainer
     val messageText = feedback.messageRes?.let { resource ->
         stringResource(resource, *feedback.messageArgs.toTypedArray())
     } ?: feedback.message.orEmpty()
@@ -111,7 +106,7 @@ internal fun GestureFeedbackPill(
 
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(28.dp))
             .background(backgroundColor)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -120,7 +115,7 @@ internal fun GestureFeedbackPill(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(iconBackgroundColor),
             contentAlignment = Alignment.Center,
         ) {
@@ -133,14 +128,14 @@ internal fun GestureFeedbackPill(
         }
         Text(
             text = messageText,
-            style = MaterialTheme.nuvioTypeScale.bodyLg.copy(fontWeight = FontWeight.SemiBold),
-            color = Color.White,
+            style = MaterialTheme.nuvioTypeScale.bodyLg,
+            color = contentColor,
         )
         secondaryMessageText?.let { secondaryMessage ->
             Text(
                 text = secondaryMessage,
-                style = MaterialTheme.nuvioTypeScale.bodyMd.copy(fontWeight = FontWeight.SemiBold),
-                color = feedback.secondaryMessageColor ?: Color.White.copy(alpha = 0.92f),
+                style = MaterialTheme.nuvioTypeScale.bodyMd,
+                color = feedback.secondaryMessageColor ?: contentColor,
             )
         }
     }
@@ -211,7 +206,7 @@ internal fun PauseMetadataOverlay(
             Text(
                 text = stringResource(Res.string.compose_player_youre_watching),
                 style = MaterialTheme.nuvioTypeScale.bodyLg,
-                color = Color(0xFFB8B8B8),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(if (compactHeight) 8.dp else 12.dp))
 
@@ -229,7 +224,7 @@ internal fun PauseMetadataOverlay(
                     text = title,
                     style = MaterialTheme.nuvioTypeScale.displayMd.copy(
                         fontSize = max(metrics.titleSize.value * titleFontScale, 32f).sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                     ),
                     color = Color.White,
                     maxLines = if (compactHeight) 1 else 2,
@@ -246,7 +241,7 @@ internal fun PauseMetadataOverlay(
             Text(
                 text = episodeInfo,
                 style = MaterialTheme.nuvioTypeScale.bodyLg,
-                color = Color(0xFFCCCCCC),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = if (compactHeight) 6.dp else 8.dp),
             )
 
@@ -265,7 +260,7 @@ internal fun PauseMetadataOverlay(
                 Text(
                     text = pauseDescription,
                     style = descriptionStyle,
-                    color = Color(0xFFD6D6D6),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     softWrap = true,
                     textAlign = TextAlign.Start,
                     maxLines = descriptionMaxLines,

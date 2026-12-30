@@ -191,7 +191,7 @@ internal fun OpeningOverlay(
                             maxLines = 2,
                             style = MaterialTheme.nuvioTypeScale.displayMd.copy(
                                 fontSize = titleFontSize,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                             ),
                             modifier = Modifier
                                 .padding(horizontal = 24.dp)

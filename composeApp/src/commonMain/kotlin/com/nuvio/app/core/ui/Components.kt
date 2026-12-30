@@ -1,5 +1,7 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.SnackbarDefaults
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -30,7 +32,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -56,7 +57,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -202,7 +202,7 @@ fun NuvioScreenHeader(
                     Text(
                         text = currentTitle,
                         modifier = Modifier.fillMaxWidth(),
-                        style = MaterialTheme.typography.displayLarge,
+                        style = MaterialTheme.typography.headlineMedium,
                         color = tokens.colors.textPrimary,
                         textAlign = TextAlign.Start,
                     )
@@ -225,9 +225,8 @@ fun NuvioSectionLabel(
     Text(
         text = text,
         modifier = modifier,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.nuvio.colors.textMuted,
-        fontWeight = FontWeight.Bold,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
     )
 }
 
@@ -246,8 +245,8 @@ fun NuvioActionLabel(
                 Modifier
             }
         ),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.nuvio.colors.accent,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
     )
 }
 
@@ -259,13 +258,8 @@ fun NuvioIconActionButton(
     tint: Color = MaterialTheme.nuvio.colors.textPrimary,
     onClick: () -> Unit = {},
 ) {
-    val tokens = MaterialTheme.nuvio
     IconButton(
-        modifier = modifier
-            .background(
-                color = tokens.colors.background.copy(alpha = 0.001f),
-                shape = tokens.shapes.avatar,
-            ),
+        modifier = modifier,
         onClick = onClick,
     ) {
         Icon(
@@ -281,8 +275,8 @@ fun NuvioBackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = MaterialTheme.nuvio.shapes.avatar,
-    containerColor: Color = MaterialTheme.nuvio.colors.surface,
-    contentColor: Color = MaterialTheme.nuvio.colors.textPrimary,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     buttonSize: Dp = NuvioTokens.Space.s40,
     iconSize: Dp = NuvioTokens.Icon.md,
     contentDescription: String = stringResource(Res.string.action_back),
@@ -306,6 +300,7 @@ fun NuvioBackButton(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NuvioPrimaryButton(
     text: String,
@@ -313,20 +308,13 @@ fun NuvioPrimaryButton(
     enabled: Boolean = true,
     onClick: () -> Unit = {},
 ) {
-    val tokens = MaterialTheme.nuvio
     Button(
         onClick = onClick,
+        shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
         modifier = modifier
             .fillMaxWidth()
-            .height(NuvioTokens.Space.s48 + NuvioTokens.Space.s4),
+            .height(ButtonDefaults.MediumContainerHeight),
         enabled = enabled,
-        shape = tokens.shapes.button,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = tokens.colors.accent,
-            contentColor = tokens.colors.onAccent,
-            disabledContainerColor = tokens.colors.accent.copy(alpha = tokens.opacity.disabled),
-            disabledContentColor = tokens.colors.onAccent.copy(alpha = tokens.opacity.disabled),
-        ),
     ) {
         AnimatedContent(
             targetState = text,
@@ -348,11 +336,10 @@ fun NuvioInputField(
     onValueChange: (String) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
-    shape: Shape = MaterialTheme.nuvio.shapes.compactCard,
+    shape: Shape = OutlinedTextFieldDefaults.shape,
     textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
     trailingContent: (@Composable (() -> Unit))? = null,
 ) {
-    val tokens = MaterialTheme.nuvio
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -362,19 +349,11 @@ fun NuvioInputField(
         placeholder = {
             Text(
                 text = placeholder,
-                color = tokens.colors.textMuted,
                 style = MaterialTheme.typography.bodyLarge,
             )
         },
-        textStyle = textStyle.copy(color = tokens.colors.textPrimary),
+        textStyle = textStyle,
         trailingIcon = trailingContent,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = tokens.colors.borderFocus,
-            unfocusedBorderColor = tokens.colors.borderDefault,
-            focusedContainerColor = tokens.colors.surfaceCard,
-            unfocusedContainerColor = tokens.colors.surfaceCard,
-            cursorColor = tokens.colors.accent,
-        ),
     )
 }
 
@@ -383,19 +362,18 @@ fun NuvioInfoBadge(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    val tokens = MaterialTheme.nuvio
     Box(
         modifier = modifier
             .background(
-                color = tokens.colors.surfaceCard,
-                shape = tokens.shapes.chip,
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = MaterialTheme.shapes.small,
             )
-            .padding(horizontal = NuvioTokens.Space.s10, vertical = NuvioTokens.Space.s6),
+            .padding(horizontal = NuvioTokens.Space.s8, vertical = NuvioTokens.Space.s4),
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelMedium,
-            color = tokens.colors.textMuted,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -512,16 +490,15 @@ fun NuvioToastHost(
             contentAlignment = Alignment.TopCenter,
         ) {
             Surface(
-                shape = RoundedCornerShape(NuvioTokens.Radius.xl),
-                color = tokens.colors.surfacePopover,
-                tonalElevation = tokens.elevation.raised,
-                shadowElevation = tokens.elevation.overlay,
+                shape = SnackbarDefaults.shape,
+                color = SnackbarDefaults.color,
+                contentColor = SnackbarDefaults.contentColor,
+                shadowElevation = NuvioTokens.Space.s6,
             ) {
                 Text(
                     text = currentToast.message,
-                    modifier = Modifier.padding(horizontal = NuvioTokens.Space.s16, vertical = NuvioTokens.Space.s12),
+                    modifier = Modifier.padding(horizontal = NuvioTokens.Space.s16, vertical = NuvioTokens.Space.s14),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = tokens.colors.textPrimary,
                 )
             }
         }

@@ -157,7 +157,7 @@ fun DetailHero(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.surface),
+                                .background(MaterialTheme.colorScheme.surfaceContainer),
                         )
                     }
                     if (heroTrailerSourceUrl != null) {
@@ -271,7 +271,7 @@ fun DetailHero(
                         Text(
                             text = meta.name,
                             modifier = Modifier.fillMaxWidth(),
-                            style = if (isTablet) MaterialTheme.typography.displaySmall else MaterialTheme.typography.displayLarge,
+                            style = MaterialTheme.typography.displaySmall,
                             color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,
                         )

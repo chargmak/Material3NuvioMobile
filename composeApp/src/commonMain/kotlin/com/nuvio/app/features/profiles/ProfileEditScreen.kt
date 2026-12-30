@@ -340,8 +340,8 @@ fun ProfileEditScreen(
                         .height(52.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.12f),
-                        contentColor = MaterialTheme.colorScheme.error,
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 ) {
                     Text(
@@ -458,7 +458,7 @@ private fun ProfileIdentityCard(
                     } else if (name.isNotBlank()) {
                         Text(
                             text = name.take(1).uppercase(),
-                            style = MaterialTheme.typography.displayLarge,
+                            style = MaterialTheme.typography.displaySmall,
                             color = accentColor,
                             fontWeight = FontWeight.Bold,
                         )
@@ -567,12 +567,6 @@ private fun ProfileOptionRow(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                checkedTrackColor = MaterialTheme.colorScheme.primary,
-                uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                uncheckedTrackColor = MaterialTheme.colorScheme.outlineVariant,
-            ),
         )
     }
 }

@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player.skip
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -117,8 +118,7 @@ fun NextEpisodeCard(
                 .widthIn(max = if (stillWatchingCountdownSec != null) 360.dp else 292.dp)
                 .graphicsLayer { translationX = animatedOffsetX }
                 .clip(shape)
-                .background(Color(0xFF191919).copy(alpha = 0.89f))
-                .border(1.dp, Color.White.copy(alpha = 0.12f), shape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f))
                 .pointerInput(nextEpisode.videoId, visible, dismissThreshold) {
                     if (!visible) return@pointerInput
                     detectHorizontalDragGestures(
@@ -155,7 +155,7 @@ fun NextEpisodeCard(
             Box(
                 modifier = Modifier
                     .size(width = 78.dp, height = 44.dp)
-                    .clip(RoundedCornerShape(9.dp)),
+                    .clip(RoundedCornerShape(8.dp)),
             ) {
                 AsyncImage(
                     model = nextEpisode.thumbnail,
@@ -192,9 +192,8 @@ fun NextEpisodeCard(
                     } else {
                         stringResource(Res.string.player_next_episode)
                     },
-                    color = Color.White.copy(alpha = 0.8f),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelSmall,
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
@@ -204,11 +203,10 @@ fun NextEpisodeCard(
                         nextEpisode.episode,
                         nextEpisode.title,
                     ),
-                    color = Color.White,
-                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    fontWeight = FontWeight.SemiBold,
                 )
                 val autoPlayStatus = when {
                     stillWatchingCountdownSec != null ->
@@ -227,8 +225,8 @@ fun NextEpisodeCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = autoPlayStatus,
-                        color = Color.White.copy(alpha = 0.78f),
-                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -240,15 +238,15 @@ fun NextEpisodeCard(
                 modifier = Modifier
                     .padding(start = 4.dp)
                     .clip(CircleShape)
-                    .border(1.dp, Color.White.copy(alpha = 0.2f), CircleShape)
+                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
                     .padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
                     imageVector = Icons.Default.PlayArrow,
                     contentDescription = null,
-                    tint = if (isPlayable) Color.White else Color.White.copy(alpha = 0.65f),
-                    modifier = Modifier.size(13.dp),
+                    tint = if (isPlayable) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = if (isPlayable) {
@@ -256,8 +254,8 @@ fun NextEpisodeCard(
                     } else {
                         stringResource(Res.string.player_next_episode_unaired)
                     },
-                    color = if (isPlayable) Color.White else Color.White.copy(alpha = 0.72f),
-                    fontSize = 11.sp,
+                    color = if (isPlayable) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.padding(start = 3.dp),
                 )
             }
@@ -268,7 +266,7 @@ fun NextEpisodeCard(
                     modifier = Modifier
                         .padding(start = 6.dp)
                         .clip(CircleShape)
-                        .border(1.dp, Color.White.copy(alpha = 0.2f), CircleShape)
+                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
                         .clickable(onClick = onDismiss)
                         .padding(horizontal = 8.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -276,13 +274,13 @@ fun NextEpisodeCard(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.65f),
-                        modifier = Modifier.size(13.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
                     )
                     Text(
                         text = stringResource(Res.string.player_still_watching_exit),
-                        color = Color.White.copy(alpha = 0.72f),
-                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.padding(start = 3.dp),
                     )
                 }

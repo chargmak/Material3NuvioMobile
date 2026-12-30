@@ -82,7 +82,6 @@ internal fun DeviceLinkAuthSection(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
                         .background(AuthFieldBackground)
-                        .border(1.dp, AuthFieldBorder, RoundedCornerShape(16.dp))
                         .padding(horizontal = 18.dp, vertical = 18.dp),
                     contentAlignment = Alignment.Center,
                 ) {

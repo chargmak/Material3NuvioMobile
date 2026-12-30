@@ -529,14 +529,14 @@ private fun CommunityTabRow(
             Surface(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(999.dp))
+                    .clip(CircleShape)
                     .clickable { onSelectTab(tab) },
                 color = if (isSelected) {
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                    MaterialTheme.colorScheme.secondaryContainer
                 } else {
-                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                    MaterialTheme.colorScheme.surfaceContainerHigh
                 },
-                shape = RoundedCornerShape(999.dp),
+                shape = CircleShape,
             ) {
                 Box(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -548,9 +548,8 @@ private fun CommunityTabRow(
                         } else {
                             stringResource(Res.string.community_tab_supporters)
                         },
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -674,7 +673,7 @@ private fun DonationProgressSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)
-                    .clip(RoundedCornerShape(999.dp)),
+                    .clip(CircleShape),
             )
         } else {
             LinearProgressIndicator(
@@ -682,7 +681,7 @@ private fun DonationProgressSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)
-                    .clip(RoundedCornerShape(999.dp)),
+                    .clip(CircleShape),
             )
         }
 
@@ -711,7 +710,7 @@ private fun ContributorRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -751,7 +750,7 @@ private fun SupporterRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -808,7 +807,7 @@ private fun CommunityAvatar(
     Box(
         modifier = modifier
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
     ) {
         if (imageUrl.isNullOrBlank()) {

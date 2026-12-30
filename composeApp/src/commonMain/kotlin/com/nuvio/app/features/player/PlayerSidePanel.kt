@@ -1,5 +1,9 @@
 package com.nuvio.app.features.player
 
+import com.nuvio.app.core.ui.NuvioTokens
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -102,7 +106,7 @@ internal fun PlayerSidePanel(
                 ),
         ) {
             val resolvedWidth = minOf(maxWidth, width)
-            val shape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)
+            val shape = RoundedCornerShape(topStart = NuvioTokens.Radius.playerPanel, bottomStart = NuvioTokens.Radius.playerPanel)
 
             Column(
                 modifier = Modifier
@@ -114,7 +118,7 @@ internal fun PlayerSidePanel(
                     .width(resolvedWidth)
                     .fillMaxHeight()
                     .clip(shape)
-                    .background(tokens.colors.surfaceElevated)
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .clickable(
                         interactionSource = panelInteraction,
                         indication = null,
@@ -164,21 +168,13 @@ internal fun PlayerDialogButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val tokens = MaterialTheme.nuvio
-
-    Box(
-        modifier = modifier
-            .alpha(if (enabled) 1f else tokens.opacity.disabled)
-            .clip(RoundedCornerShape(12.dp))
-            .background(tokens.colors.surfaceCard)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center,
+    FilledTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
     ) {
         Text(
             text = label,
-            color = tokens.colors.textSecondary,
-            style = MaterialTheme.typography.labelLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -214,7 +210,7 @@ internal fun PlayerProviderFilterRow(
         isRefreshing = streamsUiState.isAnyLoading || streamsUiState.groups.any { it.isLoading },
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-        spacing = 16.dp,
+        spacing = 8.dp,
         refreshChip = { isLoading, onClick ->
             val rotation = rememberRefreshRotation(isLoading)
             AddonFilterChip(
@@ -247,46 +243,39 @@ private fun AddonFilterChip(
     icon: ImageVector? = null,
     iconModifier: Modifier = Modifier,
 ) {
-    val tokens = MaterialTheme.nuvio
-    val containerColor = when {
-        hasError -> tokens.colors.danger.copy(alpha = 0.06f)
-        isSelected -> tokens.colors.accent
-        else -> tokens.colors.surfaceCard
-    }
-    val contentColor = when {
-        hasError -> tokens.colors.danger
-        isSelected -> tokens.colors.onAccent
-        else -> tokens.colors.textSecondary
-    }
-
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(containerColor)
-            .border(
-                1.dp,
-                if (hasError) tokens.colors.danger.copy(alpha = 0.7f) else tokens.colors.borderDefault,
-                RoundedCornerShape(20.dp),
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-    ) {
-        if (icon != null) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = contentColor,
-                modifier = Modifier.size(20.dp).then(iconModifier),
+    val colors = MaterialTheme.colorScheme
+    FilterChip(
+        selected = isSelected,
+        onClick = onClick,
+        label = {
+            if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    modifier = Modifier.size(FilterChipDefaults.IconSize).then(iconModifier),
+                )
+            } else {
+                Text(
+                    text = label,
+                    modifier = Modifier.shimmer(isLoading),
+                    maxLines = 1,
+                )
+            }
+        },
+        modifier = modifier,
+        colors = if (hasError) {
+            FilterChipDefaults.filterChipColors(
+                labelColor = colors.error,
+                selectedContainerColor = colors.errorContainer,
+                selectedLabelColor = colors.onErrorContainer,
             )
         } else {
-            Text(
-                text = label,
-                modifier = Modifier.shimmer(isLoading),
-                color = contentColor,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                maxLines = 1,
-            )
-        }
-    }
+            FilterChipDefaults.filterChipColors()
+        },
+        border = FilterChipDefaults.filterChipBorder(
+            enabled = true,
+            selected = isSelected,
+            borderColor = if (hasError) colors.error else colors.outlineVariant,
+        ),
+    )
 }

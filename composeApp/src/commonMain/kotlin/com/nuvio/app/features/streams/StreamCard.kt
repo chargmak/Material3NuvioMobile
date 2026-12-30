@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -179,7 +180,7 @@ internal fun StreamCard(
                         contentDescription = stream.addonName,
                         modifier = Modifier
                             .size(28.dp)
-                            .clip(RoundedCornerShape(6.dp)),
+                            .clip(RoundedCornerShape(8.dp)),
                         contentScale = ContentScale.Fit,
                     )
                 }
@@ -298,7 +299,7 @@ private fun StreamNameWithInstantService(
 private fun CurrentStreamBadge(label: String) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
+            .clip(CircleShape)
             .background(MaterialTheme.colorScheme.primary)
             .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {

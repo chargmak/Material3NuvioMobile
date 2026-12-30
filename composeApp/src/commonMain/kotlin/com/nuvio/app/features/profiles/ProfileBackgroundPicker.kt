@@ -138,10 +138,10 @@ private fun ProfileBackgroundItem(
                 .fillMaxWidth()
                 .height(81.dp)
                 .clip(shape)
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 .border(
                     width = if (isSelected) 3.dp else 1.dp,
-                    color = if (isSelected) palette.secondary else MaterialTheme.colorScheme.outline,
+                    color = if (isSelected) palette.secondary else MaterialTheme.colorScheme.outlineVariant,
                     shape = shape,
                 ),
         ) {

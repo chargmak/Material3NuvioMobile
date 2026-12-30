@@ -239,9 +239,8 @@ internal fun SheetHeader(title: String, subtitle: String) {
     val tokens = MaterialTheme.nuvio
     Text(
         text = title,
-        style = MaterialTheme.typography.titleLarge,
+        style = MaterialTheme.typography.headlineSmall,
         color = tokens.colors.textPrimary,
-        fontWeight = FontWeight.SemiBold,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -254,18 +253,7 @@ internal fun SheetHeader(title: String, subtitle: String) {
 }
 
 @Composable
-internal fun sheetFieldColors(): TextFieldColors {
-    val colors = MaterialTheme.nuvio.colors
-    return OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = colors.borderFocus,
-        unfocusedBorderColor = colors.borderDefault,
-        focusedTextColor = colors.textPrimary,
-        unfocusedTextColor = colors.textPrimary,
-        focusedLabelColor = colors.textSecondary,
-        unfocusedLabelColor = colors.textMuted,
-        cursorColor = colors.accent,
-    )
-}
+internal fun sheetFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors()
 
 @Composable
 private fun ServerFailure.signInMessage(provider: ServerProvider): String = when (this) {

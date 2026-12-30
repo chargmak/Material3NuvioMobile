@@ -86,9 +86,9 @@ fun DetailActionButtons(
     onPlayLongClick: (() -> Unit)? = null,
 ) {
     val playPainter = appIconPainter(AppIconResource.PlayerPlay)
-    val buttonHeight = if (isTablet) 56.dp else 52.dp
+    val buttonHeight = 56.dp
     val iconButtonSize = buttonHeight
-    val playShape = RoundedCornerShape(40.dp)
+    val playShape = CircleShape
     val hapticFeedback = LocalHapticFeedback.current
     var actionsExpanded by remember { mutableStateOf(false) }
     val menuProgress by animateFloatAsState(
@@ -116,8 +116,8 @@ fun DetailActionButtons(
                     .weight(1f)
                     .height(buttonHeight),
                 shape = playShape,
-                color = if (playEnabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = if (playEnabled) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = if (playEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                contentColor = if (playEnabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
             ) {
                 Row(
                     modifier = Modifier
@@ -137,16 +137,12 @@ fun DetailActionButtons(
                     Icon(
                         painter = playPainter,
                         contentDescription = null,
-                        modifier = Modifier.size(if (isTablet) 20.dp else 18.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = playLabel,
-                        style = if (isTablet) {
-                            MaterialTheme.typography.titleMedium
-                        } else {
-                            MaterialTheme.typography.titleSmall
-                        },
+                        style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -209,14 +205,14 @@ fun DetailActionButtons(
                     modifier = Modifier.size(iconButtonSize),
                     shape = CircleShape,
                     color = if (actionsExpanded) {
-                        MaterialTheme.colorScheme.onBackground
+                        MaterialTheme.colorScheme.secondaryContainer
                     } else {
-                        backdropControlColor(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.82f))
+                        backdropControlColor(MaterialTheme.colorScheme.surfaceContainerHighest)
                     },
                     contentColor = if (actionsExpanded) {
-                        MaterialTheme.colorScheme.background
+                        MaterialTheme.colorScheme.onSecondaryContainer
                     } else {
-                        MaterialTheme.colorScheme.onSurface
+                        MaterialTheme.colorScheme.onSurfaceVariant
                     },
                 ) {
                     Box(
@@ -316,16 +312,15 @@ private fun DetailIconAction(
         },
         shape = CircleShape,
         color = if (action.isActive) {
-            MaterialTheme.colorScheme.onBackground
+            MaterialTheme.colorScheme.secondaryContainer
         } else {
-            backdropControlColor(MaterialTheme.colorScheme.surfaceVariant)
+            backdropControlColor(MaterialTheme.colorScheme.surfaceContainerHighest)
         },
         contentColor = if (action.isActive) {
-            MaterialTheme.colorScheme.background
+            MaterialTheme.colorScheme.onSecondaryContainer
         } else {
-            MaterialTheme.colorScheme.onSurface
+            MaterialTheme.colorScheme.onSurfaceVariant
         },
-        tonalElevation = 6.dp,
     ) {
         Box(
             modifier = Modifier

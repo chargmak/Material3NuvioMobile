@@ -368,12 +368,6 @@ private fun MetaSectionRow(
             Switch(
                 checked = item.enabled,
                 onCheckedChange = onEnabledChange,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                    checkedTrackColor = MaterialTheme.colorScheme.primary,
-                    uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    uncheckedTrackColor = MaterialTheme.colorScheme.outlineVariant,
-                ),
             )
             IconButton(
                 modifier = with(dragHandleScope) {
@@ -495,9 +489,9 @@ private fun MetaEpisodeCardStyleOption(
             .fillMaxWidth()
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         color = if (selected) {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+            MaterialTheme.colorScheme.secondaryContainer
         } else {
-            MaterialTheme.colorScheme.surface
+            MaterialTheme.colorScheme.surfaceContainer
         },
         shape = RoundedCornerShape(12.dp),
     ) {
@@ -527,7 +521,7 @@ private fun MetaEpisodeCardStyleOption(
             Text(
                 text = stringResource(style.labelRes),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
@@ -586,7 +580,7 @@ private fun MetaEpisodeCardStylePreview(
     Column(
         modifier = Modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(horizontal = 12.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -598,7 +592,7 @@ private fun MetaEpisodeCardStylePreview(
                         .width(128.dp)
                         .height(80.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f)),
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 ) {
                     Box(
                         modifier = Modifier
@@ -613,7 +607,7 @@ private fun MetaEpisodeCardStylePreview(
                             .height(7.dp)
                             .align(Alignment.TopStart)
                             .padding(start = 6.dp, top = 6.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.26f)),
                     )
                     Box(
@@ -622,7 +616,7 @@ private fun MetaEpisodeCardStylePreview(
                             .height(6.dp)
                             .align(Alignment.BottomStart)
                             .padding(start = 8.dp, bottom = 8.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)),
                     )
                 }
@@ -634,7 +628,7 @@ private fun MetaEpisodeCardStylePreview(
                         .width(132.dp)
                         .height(78.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.78f)),
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 ) {
                     Box(
                         modifier = Modifier
@@ -652,14 +646,14 @@ private fun MetaEpisodeCardStylePreview(
                             modifier = Modifier
                                 .fillMaxWidth(0.82f)
                                 .height(8.dp)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.20f)),
                         )
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth(0.52f)
                                 .height(6.dp)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)),
                         )
                         Box(

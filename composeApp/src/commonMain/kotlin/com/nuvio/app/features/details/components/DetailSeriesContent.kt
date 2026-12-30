@@ -470,7 +470,7 @@ private fun SeasonViewModeToggle(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .border(
                 width = 1.dp,
                 color = Color.White.copy(alpha = 0.2f),
@@ -532,12 +532,23 @@ private fun SeasonTextChipScrollRow(
             val isSelected = season == currentSeason
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(sizing.seasonChipRadius))
+                    .clip(MaterialTheme.shapes.small)
                     .background(
                         if (isSelected) {
-                            backdropControlColor(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+                            MaterialTheme.colorScheme.secondaryContainer
                         } else {
-                            Color.Transparent
+                            backdropControlColor(Color.Transparent)
+                        },
+                    )
+                    .then(
+                        if (isSelected) {
+                            Modifier
+                        } else {
+                            Modifier.border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant,
+                                shape = MaterialTheme.shapes.small,
+                            )
                         },
                     )
                     .combinedClickable(
@@ -552,12 +563,9 @@ private fun SeasonTextChipScrollRow(
             ) {
                 Text(
                     text = season.label(),
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = sizing.seasonChipTextSize,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                    ),
+                    style = MaterialTheme.typography.labelLarge.copy(fontSize = sizing.seasonChipTextSize),
                     color = if (isSelected) {
-                        MaterialTheme.colorScheme.onBackground
+                        MaterialTheme.colorScheme.onSecondaryContainer
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
@@ -653,7 +661,7 @@ private fun SeasonPosterButton(
                 .fillMaxWidth()
                 .height(sizing.seasonPosterHeight)
                 .clip(RoundedCornerShape(sizing.seasonPosterRadius))
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .border(
                     width = if (isSelected) 2.dp else 1.dp,
                     color = if (isSelected) {
@@ -675,7 +683,7 @@ private fun SeasonPosterButton(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surface),
+                        .background(MaterialTheme.colorScheme.surfaceContainer),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -832,7 +840,7 @@ private fun EpisodeHorizontalCard(
             .width(metrics.cardWidth)
             .height(metrics.cardHeight)
             .clip(cardShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .nuvioCardDepth(
                 shape = cardShape,
                 surface = NuvioCardDepthSurface.EpisodeCards,
@@ -919,7 +927,7 @@ private fun EpisodeHorizontalCard(
                 text = localizedEpisodeTitle(video.title, video.episode) ?: video.title,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontSize = metrics.titleTextSize,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     lineHeight = metrics.titleLineHeight,
                 ),
                 color = Color.White,
@@ -1226,7 +1234,7 @@ private fun EpisodeListCard(
             .fillMaxWidth()
             .height(sizing.cardHeight)
             .clip(cardShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .border(
                 width = 1.dp,
                 color = Color.White.copy(alpha = 0.1f),
@@ -1263,7 +1271,7 @@ private fun EpisodeListCard(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(MaterialTheme.colorScheme.surface),
+                            .background(MaterialTheme.colorScheme.surfaceContainer),
                     )
                 }
 
@@ -1399,7 +1407,6 @@ private data class SeriesContentSizing(
     val seasonHeaderSize: androidx.compose.ui.unit.TextUnit,
     val seasonToggleTextSize: androidx.compose.ui.unit.TextUnit,
     val seasonChipGap: Dp,
-    val seasonChipRadius: Dp,
     val seasonChipHorizontalPadding: Dp,
     val seasonChipVerticalPadding: Dp,
     val seasonChipTextSize: androidx.compose.ui.unit.TextUnit,
@@ -1431,9 +1438,8 @@ private fun seriesContentSizing(maxWidthDp: Float): SeriesContentSizing =
             seasonHeaderSize = 28.sp,
             seasonToggleTextSize = 16.sp,
             seasonChipGap = 20.dp,
-            seasonChipRadius = 16.dp,
-            seasonChipHorizontalPadding = 20.dp,
-            seasonChipVerticalPadding = 16.dp,
+            seasonChipHorizontalPadding = 16.dp,
+            seasonChipVerticalPadding = 10.dp,
             seasonChipTextSize = 16.sp,
             seasonPosterWidth = 140.dp,
             seasonPosterHeight = 210.dp,
@@ -1460,10 +1466,9 @@ private fun seriesContentSizing(maxWidthDp: Float): SeriesContentSizing =
             seasonHeaderSize = 26.sp,
             seasonToggleTextSize = 15.sp,
             seasonChipGap = 18.dp,
-            seasonChipRadius = 14.dp,
-            seasonChipHorizontalPadding = 18.dp,
-            seasonChipVerticalPadding = 14.dp,
-            seasonChipTextSize = 15.sp,
+            seasonChipHorizontalPadding = 16.dp,
+            seasonChipVerticalPadding = 10.dp,
+            seasonChipTextSize = 14.sp,
             seasonPosterWidth = 130.dp,
             seasonPosterHeight = 195.dp,
             seasonPosterRadius = 14.dp,
@@ -1489,10 +1494,9 @@ private fun seriesContentSizing(maxWidthDp: Float): SeriesContentSizing =
             seasonHeaderSize = 24.sp,
             seasonToggleTextSize = 14.sp,
             seasonChipGap = 16.dp,
-            seasonChipRadius = 12.dp,
             seasonChipHorizontalPadding = 16.dp,
-            seasonChipVerticalPadding = 12.dp,
-            seasonChipTextSize = 17.sp,
+            seasonChipVerticalPadding = 8.dp,
+            seasonChipTextSize = 14.sp,
             seasonPosterWidth = 120.dp,
             seasonPosterHeight = 180.dp,
             seasonPosterRadius = 12.dp,
@@ -1518,10 +1522,9 @@ private fun seriesContentSizing(maxWidthDp: Float): SeriesContentSizing =
             seasonHeaderSize = 18.sp,
             seasonToggleTextSize = 12.sp,
             seasonChipGap = 16.dp,
-            seasonChipRadius = 12.dp,
             seasonChipHorizontalPadding = 16.dp,
-            seasonChipVerticalPadding = 12.dp,
-            seasonChipTextSize = 15.sp,
+            seasonChipVerticalPadding = 8.dp,
+            seasonChipTextSize = 14.sp,
             seasonPosterWidth = 100.dp,
             seasonPosterHeight = 150.dp,
             seasonPosterRadius = 8.dp,

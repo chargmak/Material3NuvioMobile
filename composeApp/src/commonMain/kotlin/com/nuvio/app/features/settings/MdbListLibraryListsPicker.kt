@@ -33,7 +33,6 @@ import com.nuvio.app.core.ui.DialogButtons
 import com.nuvio.app.core.ui.NuvioBottomSheetDivider
 import com.nuvio.app.core.ui.NuvioLoadingIndicator
 import com.nuvio.app.core.ui.NuvioModalBottomSheet
-import com.nuvio.app.core.ui.SurfaceEdge
 import com.nuvio.app.core.ui.dismissNuvioBottomSheet
 import com.nuvio.app.core.ui.nuvio
 import com.nuvio.app.features.mdblist.MdbListLibraryListOption
@@ -128,7 +127,6 @@ private fun MdbListLibraryListsDialog(
                 .widthIn(max = tokens.components.dialogMaxWidth),
             shape = tokens.shapes.dialog,
             color = tokens.colors.surfaceDialog,
-            border = BorderStroke(tokens.borders.thin, SurfaceEdge),
         ) {
             MdbListLibraryListsContent(
                 options = options,

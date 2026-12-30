@@ -274,7 +274,7 @@ private fun WideEntityBrowseContent(
             modifier = Modifier
                 .width(1.dp)
                 .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+                .background(MaterialTheme.colorScheme.outlineVariant),
         )
 
         if (data.rails.isEmpty()) {
@@ -334,7 +334,7 @@ private fun EntityIdentitySidebar(
                 TmdbEntityKind.NETWORK -> stringResource(Res.string.details_browse_kind_network)
             }.uppercase(),
             style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 letterSpacing = 1.6.sp,
             ),
             color = accentColor,
@@ -347,7 +347,7 @@ private fun EntityIdentitySidebar(
                 modifier = Modifier
                     .width(184.dp)
                     .height(104.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
                     .padding(18.dp),
                 contentAlignment = Alignment.Center,
@@ -373,18 +373,18 @@ private fun EntityIdentitySidebar(
                 Box(
                     modifier = Modifier
                         .size(120.dp)
-                        .clip(RoundedCornerShape(24.dp))
+                        .clip(RoundedCornerShape(28.dp))
                         .border(
                             width = 1.dp,
-                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.40f),
-                            shape = RoundedCornerShape(24.dp),
+                            color = MaterialTheme.colorScheme.outlineVariant,
+                            shape = RoundedCornerShape(28.dp),
                         )
-                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = header.name.initials(),
-                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
+                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -397,7 +397,7 @@ private fun EntityIdentitySidebar(
             Text(
                 text = header.name,
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                     lineHeight = 34.sp,
                 ),
@@ -440,7 +440,7 @@ private fun EntityIdentitySidebar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.30f)),
+                    .background(MaterialTheme.colorScheme.outlineVariant),
             )
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 EntitySidebarLabel(text = stringResource(Res.string.entity_browse_about))
@@ -545,7 +545,7 @@ private fun EntityHeroSection(
         Text(
             text = header.name,
             style = MaterialTheme.typography.headlineLarge.copy(
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.5).sp,
             ),
             color = MaterialTheme.colorScheme.onSurface,
@@ -601,7 +601,7 @@ private fun EntityBrowseSkeleton() {
                 modifier = Modifier
                     .width(200.dp)
                     .height(28.dp)
-                    .skeleton(RoundedCornerShape(6.dp)),
+                    .skeleton(RoundedCornerShape(8.dp)),
             )
             Spacer(modifier = Modifier.height(10.dp))
             Box(

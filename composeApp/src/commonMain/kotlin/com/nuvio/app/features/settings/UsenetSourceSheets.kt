@@ -576,7 +576,7 @@ private fun SheetActions(
                 onClick = onConfirmDelete,
                 modifier = Modifier.weight(1f),
                 shape = tokens.shapes.button,
-                colors = ButtonDefaults.buttonColors(containerColor = tokens.colors.danger, contentColor = Color.White),
+                colors = ButtonDefaults.buttonColors(containerColor = tokens.colors.danger, contentColor = tokens.colors.onDanger),
             ) { Text(stringResource(Res.string.usenet_delete)) }
         }
     } else if (existing) {
@@ -682,12 +682,6 @@ private fun UsenetSwitchLine(title: String, checked: Boolean, description: Strin
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = tokens.colors.onAccent,
-                checkedTrackColor = tokens.colors.accent,
-                uncheckedThumbColor = tokens.colors.textMuted,
-                uncheckedTrackColor = tokens.colors.borderDefault,
-            ),
         )
     }
 }
@@ -735,10 +729,6 @@ internal fun UsenetChip(label: String, selected: Boolean, onClick: () -> Unit) {
         selected = selected,
         onClick = onClick,
         label = { Text(label) },
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = tokens.colors.accent,
-            selectedLabelColor = tokens.colors.onAccent,
-        ),
     )
 }
 

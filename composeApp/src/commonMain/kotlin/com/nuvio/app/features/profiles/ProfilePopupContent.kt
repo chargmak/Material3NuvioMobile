@@ -10,7 +10,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -51,15 +49,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.app.core.ui.nuvio
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
 import nuvio.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -82,7 +77,7 @@ internal fun ProfilePopupContent(
     onPinVerified: (NuvioProfile) -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val shape = RoundedCornerShape(22.dp)
+    val shape = MaterialTheme.shapes.extraLarge
     val panelAlignment = if (opensBelow) Alignment.TopCenter else Alignment.BottomCenter
     val dismissPopup by rememberUpdatedState(onDismissRequest)
     var panelBounds by remember { mutableStateOf(Rect.Zero) }
@@ -106,22 +101,9 @@ internal fun ProfilePopupContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onGloballyPositioned { panelBounds = it.boundsInParent() }
-                    .shadow(12.dp, shape)
+                    .shadow(6.dp, shape)
                     .clip(shape)
-                    .then(
-                        if (hazeState != null) {
-                            Modifier.hazeEffect(hazeState) {
-                                blurRadius = 24.dp
-                                backgroundColor = Color(0xFF1C1C1E)
-                                tints = listOf(HazeTint(Color(0xFF1C1C1E).copy(alpha = 0.55f)))
-                                fallbackTint = HazeTint(Color(0xFF1C1C1E).copy(alpha = 0.94f))
-                                noiseFactor = 0f
-                            }
-                        } else {
-                            Modifier.background(tokens.colors.background)
-                        },
-                    )
-                    .border(0.5.dp, tokens.colors.borderDefault, shape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .padding(12.dp),
             ) {
                 AnimatedContent(
@@ -165,7 +147,7 @@ internal fun ProfilePopupContent(
                                                 onClick = { if (profile != null) onProfileSelected(profile) else onAddProfileRequested() },
                                             ) {
                                                 if (profile == null) {
-                                                    Box(Modifier.size(40.dp).clip(tokens.shapes.avatar).background(tokens.colors.surfaceCard), contentAlignment = Alignment.Center) {
+                                                    Box(Modifier.size(40.dp).clip(tokens.shapes.avatar).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
                                                         Icon(Icons.Rounded.Add, null, tint = tokens.colors.textMuted, modifier = Modifier.size(22.dp))
                                                     }
                                                 } else {
@@ -174,7 +156,7 @@ internal fun ProfilePopupContent(
                                                         if (isActive || profile.pinEnabled) {
                                                             Box(
                                                                 Modifier.align(Alignment.BottomEnd).size(16.dp).clip(tokens.shapes.avatar)
-                                                                    .background(if (isActive) tokens.colors.accent else tokens.colors.surfacePopover),
+                                                                    .background(if (isActive) tokens.colors.accent else MaterialTheme.colorScheme.surfaceContainerHighest),
                                                                 contentAlignment = Alignment.Center,
                                                             ) {
                                                                 Icon(
@@ -215,7 +197,7 @@ private fun ProfilePopupItem(
     Column(
         modifier.graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(tokens.shapes.compactCard)
-            .background(if (isHovered) tokens.colors.accent.copy(alpha = 0.14f) else Color.Transparent)
+            .background(if (isHovered) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .selectable(selected = isActive, onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -224,8 +206,7 @@ private fun ProfilePopupItem(
         Spacer(Modifier.height(6.dp))
         Text(
             text = name,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Medium,
+            style = MaterialTheme.typography.labelMedium,
             color = if (isActive || isHovered) tokens.colors.textPrimary else tokens.colors.textMuted,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

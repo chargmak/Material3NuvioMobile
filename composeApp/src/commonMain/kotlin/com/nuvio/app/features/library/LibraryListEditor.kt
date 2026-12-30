@@ -1,5 +1,6 @@
 package com.nuvio.app.features.library
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,12 +49,7 @@ internal fun LibraryListEditor(
     modifier: Modifier = Modifier,
 ) {
     val tokens = MaterialTheme.nuvio
-    val inputColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = tokens.colors.borderFocus,
-        unfocusedBorderColor = tokens.colors.borderDefault,
-        focusedContainerColor = tokens.colors.surfaceCard,
-        unfocusedContainerColor = tokens.colors.surfaceCard,
-    )
+    val inputColors = OutlinedTextFieldDefaults.colors()
     Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         OutlinedTextField(
             value = state.name,
@@ -90,13 +86,13 @@ internal fun LibraryListEditor(
                             Surface(
                                 modifier = Modifier.weight(1f),
                                 shape = tokens.shapes.compactCard,
-                                color = if (selected) tokens.colors.accent.copy(alpha = 0.12f) else tokens.colors.surfaceCard,
+                                color = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
                                 contentColor = when {
                                     state.isPending -> tokens.colors.textDisabled
-                                    selected -> tokens.colors.accent
+                                    selected -> MaterialTheme.colorScheme.onSecondaryContainer
                                     else -> tokens.colors.textMuted
                                 },
-                                border = BorderStroke(1.dp, if (selected) tokens.colors.accent.copy(alpha = 0.5f) else tokens.colors.borderSubtle),
+                                border = if (selected) null else BorderStroke(1.dp, tokens.colors.borderStrong),
                             ) {
                                 Row(
                                     modifier = Modifier.selectable(selected, enabled = !state.isPending, role = Role.RadioButton) {

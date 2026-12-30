@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +21,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.TransformOrigin
@@ -35,7 +36,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.nuvio.app.core.ui.glass.GlassBarSurface
 import com.nuvio.app.core.ui.jelly.JellyMotion
 import com.nuvio.app.core.ui.jelly.JellyTabRow
 import com.nuvio.app.core.ui.jelly.JellyTabTargets
@@ -67,9 +67,8 @@ internal actual fun FloatingNavigationBar(
         animationSpec = tween(420, easing = NuvioTokens.Motion.standard),
         label = "nav_glow_strength",
     )
-    val tokens = MaterialTheme.nuvio
-    val accentColor = tokens.colors.accent
-    val selectedSurface = accentColor.copy(alpha = NuvioTokens.Opacity.selected)
+    val accentColor = MaterialTheme.colorScheme.primary
+    val selectedSurface = MaterialTheme.colorScheme.secondaryContainer
     val labelFraction by animateFloatAsState(
         targetValue = scrollState?.labelVisibility ?: 1f,
         animationSpec = tween(NuvioTokens.Motion.sheetEnterMillis, easing = NuvioTokens.Motion.standard),
@@ -83,7 +82,7 @@ internal actual fun FloatingNavigationBar(
     val currentItems by rememberUpdatedState(items)
     val currentIsRtl by rememberUpdatedState(isRtl)
     val density = LocalDensity.current
-    val iconSize = if (compactSize) 24.dp else 28.dp
+    val iconSize = 24.dp
     val labelHeight = jellyTabLabelHeight(items, compactSize)
     val trackHeight = maxOf(
         48.dp + (if (compactSize) 8.dp else 16.dp) * labelFraction,
@@ -153,13 +152,14 @@ internal actual fun FloatingNavigationBar(
                     ) {
                         Box(
                             Modifier.matchParentSize()
-                                .clip(RoundedCornerShape(50))
+                                .shadow(NuvioTokens.Space.s6, CircleShape)
+                                .clip(CircleShape)
                                 .drawWithContent {
                                     drawContent()
                                     drawJellyGlow(motion.frame, accentColor.copy(alpha = accentColor.alpha * glowStrength))
                                 },
                         ) {
-                            GlassBarSurface(hazeState, Modifier.matchParentSize(), glowStrength)
+                            FloatingBarSurface(Modifier.matchParentSize(), glowStrength)
                         }
                         Box(
                             Modifier.matchParentSize().drawWithContent {

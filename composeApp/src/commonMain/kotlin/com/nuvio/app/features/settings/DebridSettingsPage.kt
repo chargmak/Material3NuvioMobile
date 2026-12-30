@@ -698,13 +698,6 @@ private fun DebridTemplateDialog(
                 .fillMaxWidth()
                 .heightIn(min = 140.dp, max = 280.dp),
             minLines = 5,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
-                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                disabledContainerColor = MaterialTheme.colorScheme.surface,
-            ),
         )
         DialogButtons {
             DialogButton(
@@ -1141,13 +1134,6 @@ private fun DebridTextListDialog(
                 .fillMaxWidth()
                 .heightIn(min = 120.dp),
             minLines = 4,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
-                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                disabledContainerColor = MaterialTheme.colorScheme.surface,
-            ),
         )
         DialogButtons {
             DialogButton(
@@ -1493,7 +1479,7 @@ private fun DebridDeviceAuthDialog(
                             statusMessage = codeCopiedMessage
                         },
                     shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -1669,13 +1655,6 @@ private fun DebridApiKeyDialog(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             placeholder = { Text(placeholder) },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
-                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                disabledContainerColor = MaterialTheme.colorScheme.surface,
-            ),
         )
         validationMessage?.let { message ->
             Text(

@@ -1,6 +1,6 @@
 package com.nuvio.app.core.ui
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.DropdownMenu
@@ -22,12 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-
-private val MenuShape = RoundedCornerShape(NuvioTokens.Space.s20)
 
 private val MenuMinWidth = 180.dp
 
@@ -45,11 +41,10 @@ fun Menu(
         onDismissRequest = onDismissRequest,
         modifier = modifier.widthIn(min = MenuMinWidth),
         offset = offset,
-        shape = MenuShape,
+        shape = MaterialTheme.shapes.large,
         containerColor = tokens.colors.surfacePopover,
         tonalElevation = tokens.elevation.flat,
-        shadowElevation = tokens.elevation.overlay,
-        border = BorderStroke(tokens.borders.thin, SurfaceEdge),
+        shadowElevation = MenuDefaults.ShadowElevation,
         content = content,
     )
 }
@@ -66,9 +61,9 @@ fun MenuItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = NuvioTokens.Space.s8)
+            .padding(horizontal = NuvioTokens.Space.s4)
             .clip(tokens.shapes.compactCard)
-            .background(if (selected) tokens.colors.accent.copy(alpha = tokens.opacity.hover) else Color.Transparent)
+            .background(if (selected) MaterialTheme.colorScheme.tertiaryContainer else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(NuvioTokens.Space.s12),
         horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
@@ -77,9 +72,12 @@ fun MenuItem(
         Text(
             text = text,
             modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (selected) FontWeight.SemiBold else null,
-            color = if (enabled) tokens.colors.textPrimary else tokens.colors.textDisabled,
+            style = MaterialTheme.typography.labelLarge,
+            color = when {
+                !enabled -> tokens.colors.textDisabled
+                selected -> MaterialTheme.colorScheme.onTertiaryContainer
+                else -> tokens.colors.textPrimary
+            },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -87,7 +85,7 @@ fun MenuItem(
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = tokens.colors.accent,
+                tint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.size(tokens.icons.md),
             )
         }

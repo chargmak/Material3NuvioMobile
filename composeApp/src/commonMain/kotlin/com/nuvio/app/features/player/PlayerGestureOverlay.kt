@@ -138,7 +138,7 @@ private fun PlayerGestureFeedback(
                                 }
                                 .width(6.dp)
                                 .height(trackHeight)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color.White.copy(alpha = 0.3f)),
                         ) {
                             Box(

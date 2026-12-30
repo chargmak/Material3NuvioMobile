@@ -29,6 +29,7 @@ atomicfu = "0.32.1"
 kmpalette = "4.0.0-beta02"
 ktor = "3.4.1"
 material3 = "1.13.0"
+materialColorUtilities = "5.0.1"
 androidx-media3 = "1.8.0"
 mpv-android-lib = "0.2.2"
 supabase = "3.4.1"
@@ -62,6 +63,7 @@ androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+material-color-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "materialColorUtilities" }
 compose-materialRipple = { module = "org.jetbrains.compose.material:material-ripple", version.ref = "composeMultiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }

@@ -415,7 +415,7 @@ private fun VerticalSeparator() {
             .padding(horizontal = 10.dp)
             .width(1.dp)
             .height(64.dp)
-            .background(MaterialTheme.colorScheme.outline),
+            .background(MaterialTheme.colorScheme.outlineVariant),
     )
 }
 
@@ -566,12 +566,6 @@ private fun InstalledAddonCard(
             Switch(
                 checked = addon.enabled,
                 onCheckedChange = onEnabledChange,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                    checkedTrackColor = MaterialTheme.colorScheme.primary,
-                    uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    uncheckedTrackColor = MaterialTheme.colorScheme.outlineVariant,
-                ),
             )
         }
 
@@ -607,7 +601,7 @@ private fun InstalledAddonCard(
 
         if (!compact) {
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(modifier = Modifier.height(18.dp))
 
             FlowRow(
@@ -717,12 +711,6 @@ private fun BuiltInUsenetAddonCard(
             Switch(
                 checked = enabled,
                 onCheckedChange = onEnabledChange,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                    checkedTrackColor = MaterialTheme.colorScheme.primary,
-                    uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    uncheckedTrackColor = MaterialTheme.colorScheme.outlineVariant,
-                ),
             )
         }
         if (dragHandleScope != null) {
@@ -737,7 +725,7 @@ private fun BuiltInUsenetAddonCard(
         }
         if (!compact) {
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(modifier = Modifier.height(18.dp))
             NuvioInfoBadge(
                 text = stringResource(if (enabled) Res.string.addons_badge_active else Res.string.addons_badge_disabled),
@@ -767,7 +755,7 @@ private fun AddonIconBadge(
         modifier = Modifier
             .size(64.dp)
             .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
     ) {
         if (!imageUrl.isNullOrBlank()) {

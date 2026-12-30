@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -100,10 +101,7 @@ fun DetailCommentsSection(
                     )
                     Button(
                         onClick = onRetry,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                        ),
+                        colors = ButtonDefaults.filledTonalButtonColors(),
                     ) {
                         Text(stringResource(Res.string.action_retry))
                     }
@@ -172,7 +170,6 @@ private fun CommentCard(
     modifier: Modifier = Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val isAmoled = colorScheme.background == Color.Black && colorScheme.surface == Color(0xFF050505)
     val bodyText = if (review.hasSpoilerContent) {
         stringResource(Res.string.detail_comments_spoiler_card)
     } else {
@@ -190,8 +187,7 @@ private fun CommentCard(
                 .height(cardHeight)
                 .clickable(onClick = onClick),
             shape = RoundedCornerShape(16.dp),
-            color = if (isAmoled) Color(0xFF121212) else colorScheme.surfaceVariant.copy(alpha = 0.5f),
-            tonalElevation = 1.dp,
+            color = colorScheme.surfaceContainerHigh,
         ) {
             Column(
                 modifier = Modifier
@@ -252,8 +248,8 @@ private fun CommentChip(text: String) {
     Box(
         modifier = Modifier
             .background(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(999.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                shape = CircleShape,
             )
             .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {

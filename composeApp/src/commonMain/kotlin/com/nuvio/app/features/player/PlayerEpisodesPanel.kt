@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import com.nuvio.app.core.ui.Chip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -293,27 +294,7 @@ private fun EpisodeSeasonChip(
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
-    val tokens = MaterialTheme.nuvio
-    val shape = RoundedCornerShape(24.dp)
-
-    Box(
-        modifier = Modifier
-            .clip(shape)
-            .background(if (isSelected) Color(0xFFF5F5F5) else tokens.colors.surfaceCard)
-            .border(
-                1.dp,
-                if (isSelected) Color.Transparent else tokens.colors.borderDefault,
-                shape,
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-    ) {
-        Text(
-            text = label,
-            color = if (isSelected) Color.Black else tokens.colors.textSecondary,
-            style = MaterialTheme.typography.labelLarge,
-        )
-    }
+    Chip(label = label, selected = isSelected, onClick = onClick)
 }
 
 @Composable
@@ -384,7 +365,7 @@ private fun EpisodeRow(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(8.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(Color.Black.copy(alpha = 0.75f))
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                     color = Color.White,

@@ -70,7 +70,7 @@ fun DetailFloatingHeader(
     val headerTopPadding = (safeAreaTop - 6.dp).coerceAtLeast(safeAreaTop * 0.8f)
     val interactive = progress > 0.05f
     val surfaceColor = backgroundColor ?: if (isIos) {
-        MaterialTheme.colorScheme.surface.copy(alpha = 1.0f)
+        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 1.0f)
     } else {
         MaterialTheme.colorScheme.background
     }

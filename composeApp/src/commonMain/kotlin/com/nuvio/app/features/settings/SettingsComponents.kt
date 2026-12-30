@@ -1,7 +1,8 @@
 package com.nuvio.app.features.settings
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +30,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -44,14 +44,12 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -88,10 +86,6 @@ private fun SettingsCard(
         modifier = modifier.fillMaxWidth(),
         color = tokens.colors.surface,
         shape = tokens.shapes.card,
-        border = BorderStroke(
-            tokens.borders.hairline,
-            tokens.colors.borderSubtle,
-        ),
     ) {
         Column(content = content)
     }
@@ -121,8 +115,6 @@ internal fun Modifier.settingsCardSegment(
     val gap = LocalNuvioListItemSpacing.current ?: tokens.spacing.listGap
     val radius = NuvioTokens.Radius.card
     val surfaceColor = tokens.colors.surface
-    val borderColor = tokens.colors.borderSubtle
-    val borderWidth = tokens.borders.hairline
     val roundTop = isFirst || isLifted
     val roundBottom = isLast || isLifted
     val shape = RoundedCornerShape(
@@ -149,20 +141,12 @@ internal fun Modifier.settingsCardSegment(
             val cornerRadius = radius.toPx()
             val top = if (roundTop) 0f else -2 * cornerRadius
             val bottom = if (roundBottom) size.height else size.height + 2 * cornerRadius
-            val stroke = borderWidth.toPx()
             clipRect {
                 drawRoundRect(
                     color = surfaceColor,
                     topLeft = Offset(0f, top),
                     size = Size(size.width, bottom - top),
                     cornerRadius = CornerRadius(cornerRadius),
-                )
-                drawRoundRect(
-                    color = borderColor,
-                    topLeft = Offset(stroke / 2, top + stroke / 2),
-                    size = Size(size.width - stroke, bottom - top - stroke),
-                    cornerRadius = CornerRadius(cornerRadius),
-                    style = Stroke(stroke),
                 )
             }
         }
@@ -171,11 +155,10 @@ internal fun Modifier.settingsCardSegment(
 
 @Composable
 internal fun SettingsGroupDivider(isTablet: Boolean) {
-    val tokens = MaterialTheme.nuvio
+    // A gap in the page color splits the card into the segments of a Material 3 grouped list.
     HorizontalDivider(
-        modifier = Modifier.padding(start = if (isTablet) NuvioTokens.Space.s80 - NuvioTokens.Space.s2 else NuvioTokens.Space.s64 + NuvioTokens.Space.s2),
-        thickness = tokens.borders.hairline,
-        color = tokens.colors.borderSubtle,
+        thickness = NuvioTokens.Space.s2,
+        color = MaterialTheme.colorScheme.background,
     )
 }
 
@@ -202,20 +185,12 @@ internal fun TabletPageHeader(
             if (showBack) {
                 NuvioBackButton(
                     onClick = onBack,
-                    modifier = Modifier
-                        .size(36.dp),
-                    shape = tokens.shapes.compactCard,
-                    containerColor = tokens.colors.surface,
-                    contentColor = tokens.colors.textPrimary,
-                    buttonSize = NuvioTokens.Space.s36,
-                    iconSize = tokens.icons.md,
                 )
             }
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineLarge,
+                style = MaterialTheme.typography.headlineMedium,
                 color = tokens.colors.textPrimary,
-                fontWeight = FontWeight.SemiBold,
             )
         }
     }
@@ -229,43 +204,31 @@ internal fun SettingsSidebarItem(
     onClick: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val primary = tokens.colors.accent
-    val background = if (selected) primary.copy(alpha = tokens.opacity.hover) else Color.Transparent
-    val iconChip = if (selected) primary.copy(alpha = tokens.opacity.selected) else Color.Transparent
-    val contentColor = if (selected) tokens.colors.textPrimary else tokens.colors.textMuted
+    val colors = MaterialTheme.colorScheme
+    val contentColor = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = tokens.spacing.listGap, vertical = NuvioTokens.Space.s2)
-            .background(background, RoundedCornerShape(NuvioTokens.Space.s10))
+            .heightIn(min = NuvioTokens.Space.s56)
+            .clip(CircleShape)
+            .background(if (selected) colors.secondaryContainer else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = tokens.spacing.screenHorizontal, vertical = tokens.spacing.listGap),
+            .padding(horizontal = NuvioTokens.Space.s16),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
     ) {
-        Surface(
-            modifier = Modifier.size(tokens.icons.xl),
-            color = iconChip,
-            shape = RoundedCornerShape(NuvioTokens.Radius.md),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = if (selected) primary else contentColor,
-                )
-            }
-        }
-        Spacer(modifier = Modifier.width(tokens.spacing.listGap))
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(NuvioTokens.Icon.lg),
+        )
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.labelLarge,
             color = contentColor,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
         )
     }
 }
@@ -310,7 +273,7 @@ internal fun SettingsNavigationRow(
     onClick: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val iconSize = if (isTablet) 42.dp else 36.dp
+    val iconSize = 40.dp
     val verticalPadding = if (isTablet) 16.dp else 14.dp
     val horizontalPadding = if (isTablet) 20.dp else 16.dp
 
@@ -333,8 +296,9 @@ internal fun SettingsNavigationRow(
             if (icon != null || iconPainter != null) {
                 Surface(
                     modifier = Modifier.size(iconSize),
-                    color = tokens.colors.accent.copy(alpha = tokens.opacity.pressed),
-                    shape = tokens.shapes.compactCard,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    shape = CircleShape,
                 ) {
                     Row(
                         modifier = Modifier.fillMaxSize(),
@@ -352,19 +316,17 @@ internal fun SettingsNavigationRow(
                             Icon(
                                 imageVector = icon,
                                 contentDescription = null,
-                                tint = tokens.colors.accent,
                             )
                         }
                     }
                 }
-                Spacer(modifier = Modifier.width(if (isTablet) 16.dp else 14.dp))
+                Spacer(modifier = Modifier.width(16.dp))
             }
             Column {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     color = tokens.colors.textPrimary,
-                    fontWeight = FontWeight.Medium,
                 )
                 if (!description.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
@@ -372,7 +334,6 @@ internal fun SettingsNavigationRow(
                         text = description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = tokens.colors.textMuted,
-                        modifier = Modifier.alpha(0.92f),
                     )
                 }
             }
@@ -414,7 +375,6 @@ internal fun SettingsSwitchRow(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
                 color = tokens.colors.textPrimary,
-                fontWeight = FontWeight.Medium,
             )
             if (!description.isNullOrBlank()) {
                 Text(
@@ -429,12 +389,6 @@ internal fun SettingsSwitchRow(
             onCheckedChange = onCheckedChange,
             enabled = enabled,
             modifier = Modifier.padding(start = 4.dp),
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = tokens.colors.onAccent,
-                checkedTrackColor = tokens.colors.accent,
-                uncheckedThumbColor = tokens.colors.textMuted,
-                uncheckedTrackColor = tokens.colors.borderDefault,
-            ),
         )
     }
 }
@@ -463,7 +417,6 @@ internal fun SettingsChipRow(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
                 color = tokens.colors.textPrimary,
-                fontWeight = FontWeight.Medium,
             )
             Text(
                 text = description,
@@ -524,7 +477,6 @@ internal fun HomescreenCatalogRow(
                     text = item.displayTitle,
                     style = MaterialTheme.typography.bodyLarge,
                     color = tokens.colors.textPrimary,
-                    fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -573,12 +525,6 @@ internal fun HomescreenCatalogRow(
                 Switch(
                     checked = item.enabled,
                     onCheckedChange = onEnabledChange,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = tokens.colors.onAccent,
-                        checkedTrackColor = tokens.colors.accent,
-                        uncheckedThumbColor = tokens.colors.textMuted,
-                        uncheckedTrackColor = tokens.colors.borderDefault,
-                    ),
                 )
                 if (item.isPinnedToTop) {
                     IconButton(
@@ -612,13 +558,6 @@ internal fun HomescreenCatalogRow(
                     singleLine = true,
                     label = { Text(stringResource(Res.string.settings_homescreen_display_name)) },
                     placeholder = { Text(item.defaultTitle) },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = tokens.colors.borderFocus.copy(alpha = tokens.opacity.strong),
-                        unfocusedBorderColor = tokens.colors.borderDefault.copy(alpha = tokens.opacity.medium),
-                        focusedContainerColor = tokens.colors.surface,
-                        unfocusedContainerColor = tokens.colors.surface,
-                        disabledContainerColor = tokens.colors.surface,
-                    ),
                 )
             }
         }

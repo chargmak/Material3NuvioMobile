@@ -193,15 +193,6 @@ internal fun ServerConnectionSheet(
                     onDone = { if (url.isNotBlank()) onDiscover(url) },
                 ),
                 shape = tokens.shapes.button,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = tokens.colors.borderFocus,
-                    unfocusedBorderColor = tokens.colors.borderDefault,
-                    focusedTextColor = tokens.colors.textPrimary,
-                    unfocusedTextColor = tokens.colors.textPrimary,
-                    focusedLabelColor = tokens.colors.textSecondary,
-                    unfocusedLabelColor = tokens.colors.textMuted,
-                    cursorColor = tokens.colors.accent,
-                ),
             )
             if (error != null) {
                 Spacer(modifier = Modifier.height(NuvioTokens.Space.s10))

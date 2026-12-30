@@ -281,7 +281,7 @@ internal fun StreamAutoPlayRegexDialog(
                         regexError = null
                     },
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 ) {
                     Text(
                         text = label,
@@ -296,11 +296,11 @@ internal fun StreamAutoPlayRegexDialog(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             border = BorderStroke(
                 1.dp,
                 if (regexError != null) MaterialTheme.colorScheme.error
-                else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                else MaterialTheme.colorScheme.outlineVariant,
             ),
         ) {
             BasicTextField(

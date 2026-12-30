@@ -69,7 +69,7 @@ private fun AvatarChoiceItem(
             .clip(CircleShape)
             .background(
                 avatar.bgColor?.let(::parseHexColor)
-                    ?: MaterialTheme.colorScheme.surfaceVariant,
+                    ?: MaterialTheme.colorScheme.surfaceContainerHighest,
             )
             .border(
                 width = if (isSelected) 3.dp else 1.dp,

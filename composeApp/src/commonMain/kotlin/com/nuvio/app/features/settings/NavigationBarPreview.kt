@@ -85,13 +85,13 @@ internal fun NavigationBarPreview(style: NavBarStyle, isTablet: Boolean, glowEna
             }
             if (style == NavBarStyle.CLASSIC && !isTablet) {
                 NuvioClassicNavigationBar(
-                    Modifier.align(Alignment.BottomCenter).background(tokens.colors.background),
+                    Modifier.align(Alignment.BottomCenter),
                 ) {
                     items.forEach { item ->
                         if (item.icon != null) {
-                            NavItem(item.selected, item.onClick, item.icon, item.label)
+                            NavItem(item.selected, item.onClick, item.icon, item.label, label = item.label)
                         } else if (item.drawable != null) {
-                            NavItem(item.selected, item.onClick, item.drawable, item.label)
+                            NavItem(item.selected, item.onClick, item.drawable, item.label, label = item.label)
                         }
                     }
                 }

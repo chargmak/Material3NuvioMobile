@@ -151,7 +151,7 @@ private fun CastItem(
                 .size(sizing.avatarSize)
                 .clip(CircleShape)
                 .background(
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     shape = CircleShape,
                 )
                 .nuvioCardDepth(

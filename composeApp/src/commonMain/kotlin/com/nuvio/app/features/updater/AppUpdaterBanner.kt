@@ -180,7 +180,7 @@ private fun AppUpdateBanner(
     val isWhiteTheme = MaterialTheme.appTheme == AppTheme.WHITE
     val progressBrush = MaterialTheme.themePalette.accentBrush()
     val progressAlpha = if (isWhiteTheme) 0.18f else 1f
-    val dividerColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
+    val dividerColor = MaterialTheme.colorScheme.outlineVariant
     val debugTestComplete = state.isDebugTest && !state.isDownloading && !state.isUpdateAvailable
     val subtitle = when {
         state.errorMessage != null -> state.errorMessage

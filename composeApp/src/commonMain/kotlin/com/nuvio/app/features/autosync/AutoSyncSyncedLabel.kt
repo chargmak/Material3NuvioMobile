@@ -182,7 +182,7 @@ internal fun AutoSyncedChip(subtitleUrl: String, selected: Boolean) {
 
     val tokens = MaterialTheme.nuvio
     val contentColor = tokens.colors.onAccent.copy(alpha = 0.9f)
-    val shape = RoundedCornerShape(999.dp)
+    val shape = CircleShape
     Row(
         modifier = Modifier
             .clip(shape)

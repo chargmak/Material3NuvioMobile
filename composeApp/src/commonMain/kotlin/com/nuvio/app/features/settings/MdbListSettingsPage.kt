@@ -237,12 +237,6 @@ private fun MdbListRatingProviderRow(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
                 enabled = enabled,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = tokens.colors.onAccent,
-                    checkedTrackColor = tokens.colors.accent,
-                    uncheckedThumbColor = tokens.colors.textMuted,
-                    uncheckedTrackColor = tokens.colors.borderDefault,
-                ),
             )
             if (enabled && dragHandleScope != null) {
                 with(dragHandleScope) {

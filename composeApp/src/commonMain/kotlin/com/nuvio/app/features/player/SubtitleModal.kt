@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -375,7 +376,7 @@ private fun SubtitleLanguageRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) tokens.colors.accent else Color.Transparent)
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickableIncludingFlingStop(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -384,7 +385,7 @@ private fun SubtitleLanguageRow(
         Text(
             text = label,
             modifier = Modifier.weight(1f, fill = false),
-            color = if (selected) tokens.colors.onAccent else Color.White,
+            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else tokens.colors.textPrimary,
             style = MaterialTheme.typography.bodyLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -394,13 +395,13 @@ private fun SubtitleLanguageRow(
                 text = item.count.toString(),
                 modifier = Modifier
                     .padding(start = 6.dp)
-                    .clip(RoundedCornerShape(999.dp))
+                    .clip(CircleShape)
                     .background(
-                        if (selected) Color.White.copy(alpha = 0.18f)
-                        else tokens.colors.accent.copy(alpha = 0.85f),
+                        if (selected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.surfaceContainerHighest,
                     )
                     .padding(horizontal = 8.dp, vertical = 3.dp),
-                color = tokens.colors.onAccent,
+                color = if (selected) tokens.colors.onAccent else tokens.colors.textSecondary,
                 style = MaterialTheme.typography.labelSmall,
             )
         }
@@ -448,7 +449,7 @@ private fun SubtitleOptionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) tokens.colors.accent else Color.Transparent)
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickableIncludingFlingStop(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 12.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -478,7 +479,7 @@ private fun SubtitleOptionRow(
                 Text(
                     text = title,
                     modifier = Modifier.weight(1f, fill = false),
-                    color = if (selected) tokens.colors.onAccent else Color.White,
+                    color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else tokens.colors.textPrimary,
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -490,7 +491,7 @@ private fun SubtitleOptionRow(
             metadata?.let {
                 Text(
                     text = it,
-                    color = if (selected) tokens.colors.onAccent.copy(alpha = 0.72f) else tokens.colors.textMuted,
+                    color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f) else tokens.colors.textMuted,
                     style = MaterialTheme.typography.bodySmall,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -501,7 +502,7 @@ private fun SubtitleOptionRow(
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = tokens.colors.onAccent,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier
                     .padding(start = 8.dp)
                     .size(20.dp),
@@ -517,27 +518,20 @@ private fun SubtitleSourceChip(
     modifier: Modifier = Modifier,
 ) {
     val tokens = MaterialTheme.nuvio
-    val shape = RoundedCornerShape(999.dp)
+    val shape = CircleShape
 
     Box(
         modifier = modifier
             .clip(shape)
             .background(
-                if (selected) tokens.colors.onAccent.copy(alpha = 0.14f)
-                else Color.White.copy(alpha = 0.08f),
-            )
-            .then(
-                if (selected) {
-                    Modifier.border(1.dp, tokens.colors.onAccent.copy(alpha = 0.22f), shape)
-                } else {
-                    Modifier
-                },
+                if (selected) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.12f)
+                else MaterialTheme.colorScheme.surfaceContainerHighest,
             )
             .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
         Text(
             text = label,
-            color = if (selected) tokens.colors.onAccent.copy(alpha = 0.9f) else Color.White.copy(alpha = 0.78f),
+            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else tokens.colors.textSecondary,
             style = MaterialTheme.typography.labelSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -554,16 +548,16 @@ private fun SubtitleFormatChip(
 
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
+            .clip(CircleShape)
             .background(
-                if (selected) tokens.colors.onAccent.copy(alpha = 0.14f)
-                else Color.White.copy(alpha = 0.08f),
+                if (selected) MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.12f)
+                else MaterialTheme.colorScheme.surfaceContainerHighest,
             )
             .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
         Text(
             text = label,
-            color = if (selected) tokens.colors.onAccent.copy(alpha = 0.9f) else Color.White.copy(alpha = 0.78f),
+            color = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else tokens.colors.textSecondary,
             style = MaterialTheme.typography.labelSmall,
             maxLines = 1,
         )

@@ -468,18 +468,18 @@ private fun AudioTrackRow(
     onClick: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
-    val primaryColor = if (isSelected) tokens.colors.onAccent else Color.White
+    val primaryColor = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else tokens.colors.textPrimary
     val secondaryColor = if (isSelected) {
-        tokens.colors.onAccent.copy(alpha = 0.82f)
+        MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
     } else {
-        Color.White.copy(alpha = 0.72f)
+        tokens.colors.textSecondary
     }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (isSelected) tokens.colors.accent else Color.Transparent)
+            .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -492,7 +492,7 @@ private fun AudioTrackRow(
             Text(
                 text = localizedTrackDisplayName(track.label, track.language, track.index),
                 color = primaryColor,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -510,7 +510,7 @@ private fun AudioTrackRow(
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = tokens.colors.onAccent,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier
                     .padding(start = 8.dp)
                     .size(20.dp),

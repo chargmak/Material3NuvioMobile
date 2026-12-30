@@ -193,9 +193,9 @@ private fun BackdropArtwork(
                     .background(
                         Brush.linearGradient(
                             colors = listOf(
-                                colorScheme.surfaceVariant.copy(alpha = 0.48f),
+                                colorScheme.surfaceContainerHigh,
                                 colorScheme.background,
-                                colorScheme.surfaceVariant.copy(alpha = 0.48f),
+                                colorScheme.surfaceContainerHigh,
                             ),
                         ),
                     ),
@@ -325,12 +325,7 @@ fun TabletDetailHero(
             } else {
                 Text(
                     text = meta.name,
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        fontSize = NuvioTokens.Type.displayMd,
-                        lineHeight = NuvioTokens.LineHeight.displayMd,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = NuvioTokens.LetterSpacing.none,
-                    ),
+                    style = MaterialTheme.typography.displayMedium,
                     color = colorScheme.onBackground,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -411,7 +406,7 @@ fun TabletDetailHero(
                     .size(40.dp)
                     .graphicsLayer { alpha = trailerAlpha },
                 shape = CircleShape,
-                color = colorScheme.surfaceVariant.copy(alpha = 0.82f),
+                color = colorScheme.surfaceContainerHighest,
                 contentColor = colorScheme.onSurface,
             ) {
                 Box(contentAlignment = Alignment.Center) {

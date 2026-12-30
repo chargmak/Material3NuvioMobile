@@ -525,8 +525,8 @@ internal fun ResumeBanner(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(backdropControlColor(MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)))
+            .clip(RoundedCornerShape(16.dp))
+            .background(backdropControlColor(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f)))
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         Text(
@@ -572,9 +572,9 @@ private fun MovieHeroBlock(
         } else {
             Text(
                 text = title,
-                style = MaterialTheme.typography.displayLarge.copy(
+                style = MaterialTheme.typography.headlineMedium.copy(
                     fontSize = 28.sp,
-                    fontWeight = FontWeight.Black,
+                    fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                 ),
                 color = MaterialTheme.colorScheme.onBackground,

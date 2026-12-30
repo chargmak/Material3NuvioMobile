@@ -169,7 +169,7 @@ fun LibraryListManagementDialog(
                         enabled = !state.isPending,
                         modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                         shape = tokens.shapes.button,
-                        colors = ButtonDefaults.buttonColors(containerColor = tokens.colors.danger, contentColor = tokens.colors.onAccent),
+                        colors = ButtonDefaults.buttonColors(containerColor = tokens.colors.danger, contentColor = tokens.colors.onDanger),
                     ) { Text(stringResource(Res.string.library_list_delete_action)) }
                 }
             }

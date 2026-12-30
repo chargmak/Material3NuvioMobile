@@ -1,6 +1,10 @@
 package com.nuvio.app.core.ui
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,11 +33,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.window.DialogProperties
 
 enum class DialogButtonStyle {
@@ -58,19 +59,19 @@ fun DialogSurface(
             modifier = modifier
                 .fillMaxWidth()
                 .widthIn(max = tokens.components.dialogMaxWidth),
-            shape = tokens.shapes.dialog,
+            shape = AlertDialogDefaults.shape,
             color = tokens.colors.surfaceDialog,
             contentColor = tokens.colors.textPrimary,
-            border = BorderStroke(tokens.borders.thin, SurfaceEdge),
+            tonalElevation = AlertDialogDefaults.TonalElevation,
         ) {
             Column(
                 modifier = Modifier.padding(tokens.spacing.dialogPadding),
-                verticalArrangement = Arrangement.spacedBy(tokens.spacing.listGap),
+                verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s16),
             ) {
                 if (title != null) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = tokens.colors.textPrimary,
                     )
                 }
@@ -92,36 +93,19 @@ fun DialogButtons(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    Layout(
-        content = content,
+    FlowRow(
         modifier = modifier
             .fillMaxWidth()
             .padding(top = NuvioTokens.Space.s8),
-    ) { measurables, constraints ->
-        val gap = NuvioTokens.Space.s10.roundToPx()
-        val width = constraints.maxWidth
-        val totalGap = gap * (measurables.size - 1).coerceAtLeast(0)
-        val itemWidth = (width - totalGap) / measurables.size.coerceAtLeast(1)
-        if (measurables.all { it.maxIntrinsicWidth(constraints.maxHeight) <= itemWidth }) {
-            val placeables = measurables.map { it.measure(Constraints.fixedWidth(itemWidth)) }
-            layout(width, placeables.maxOfOrNull { it.height } ?: 0) {
-                placeables.forEachIndexed { index, placeable ->
-                    placeable.placeRelative(index * (itemWidth + gap), 0)
-                }
-            }
-        } else {
-            val placeables = measurables.map { it.measure(Constraints.fixedWidth(width)) }.asReversed()
-            layout(width, placeables.sumOf { it.height } + totalGap) {
-                var y = 0
-                placeables.forEach { placeable ->
-                    placeable.placeRelative(0, y)
-                    y += placeable.height + gap
-                }
-            }
-        }
+        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        content()
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DialogButton(
     text: String,
@@ -132,29 +116,29 @@ fun DialogButton(
     loading: Boolean = false,
 ) {
     val tokens = MaterialTheme.nuvio
-    val containerColor = when (style) {
-        DialogButtonStyle.Primary -> tokens.colors.accent
-        DialogButtonStyle.Secondary -> tokens.colors.textPrimary.copy(alpha = tokens.opacity.hover)
-        DialogButtonStyle.Destructive -> tokens.colors.danger
+    val colors = when (style) {
+        DialogButtonStyle.Primary -> ButtonDefaults.buttonColors()
+        DialogButtonStyle.Secondary -> ButtonDefaults.textButtonColors()
+        DialogButtonStyle.Destructive -> ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.error,
+            contentColor = MaterialTheme.colorScheme.onError,
+        )
     }
-    val contentColor = if (style == DialogButtonStyle.Secondary) tokens.colors.textPrimary else tokens.colors.onAccent
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = NuvioTokens.Space.s48),
+        shapes = ButtonDefaults.shapes(),
+        modifier = modifier.heightIn(min = ButtonDefaults.MinHeight),
         enabled = enabled && !loading,
-        shape = tokens.shapes.button,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = containerColor,
-            contentColor = contentColor,
-            disabledContainerColor = containerColor.copy(alpha = containerColor.alpha * tokens.opacity.disabled),
-            disabledContentColor = contentColor.copy(alpha = tokens.opacity.disabled),
+        colors = colors,
+        elevation = null,
+        contentPadding = PaddingValues(
+            horizontal = if (style == DialogButtonStyle.Secondary) NuvioTokens.Space.s12 else NuvioTokens.Space.s24,
         ),
-        contentPadding = PaddingValues(horizontal = NuvioTokens.Space.s16),
     ) {
         if (loading) {
             NuvioLoadingIndicator(
                 modifier = Modifier.size(tokens.icons.sm),
-                color = contentColor,
+                color = LocalContentColor.current,
             )
             Spacer(modifier = Modifier.width(NuvioTokens.Space.s8))
         }
@@ -184,15 +168,11 @@ fun DialogOption(
             .fillMaxWidth()
             .clip(tokens.shapes.compactCard)
             .background(
-                if (selected) {
-                    tokens.colors.accent.copy(alpha = tokens.opacity.selected)
-                } else {
-                    tokens.colors.textPrimary.copy(alpha = tokens.opacity.subtle)
-                },
+                if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
             )
             .selectable(selected = selected, enabled = enabled, role = role, onClick = onClick)
-            .padding(horizontal = NuvioTokens.Space.s14, vertical = NuvioTokens.Space.s12),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
+            .padding(horizontal = NuvioTokens.Space.s16, vertical = NuvioTokens.Space.s12),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s16),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading?.invoke()
@@ -203,8 +183,11 @@ fun DialogOption(
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (selected) FontWeight.SemiBold else null,
-                color = if (enabled) tokens.colors.textPrimary else tokens.colors.textDisabled,
+                color = when {
+                    !enabled -> tokens.colors.textDisabled
+                    selected -> MaterialTheme.colorScheme.onSecondaryContainer
+                    else -> tokens.colors.textPrimary
+                },
             )
             if (description != null) {
                 Text(
@@ -218,7 +201,7 @@ fun DialogOption(
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = tokens.colors.accent,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(tokens.icons.md),
             )
         }

@@ -114,8 +114,8 @@ fun CommentDetailSheet(
                             .size(36.dp)
                             .clip(CircleShape)
                             .background(
-                                if (canGoBack) MaterialTheme.colorScheme.surfaceVariant
-                                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                                if (canGoBack) MaterialTheme.colorScheme.surfaceContainerHighest
+                                else MaterialTheme.colorScheme.surfaceContainerHigh,
                             )
                             .then(if (canGoBack) Modifier.clickable(onClick = onPrevious) else Modifier),
                         contentAlignment = Alignment.Center,
@@ -140,8 +140,8 @@ fun CommentDetailSheet(
                             .size(36.dp)
                             .clip(CircleShape)
                             .background(
-                                if (canGoForward) MaterialTheme.colorScheme.surfaceVariant
-                                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                                if (canGoForward) MaterialTheme.colorScheme.surfaceContainerHighest
+                                else MaterialTheme.colorScheme.surfaceContainerHigh,
                             )
                             .then(if (canGoForward) Modifier.clickable(onClick = onNext) else Modifier),
                         contentAlignment = Alignment.Center,
@@ -229,8 +229,8 @@ private fun CommentDetailChip(text: String) {
     Box(
         modifier = Modifier
             .background(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(999.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                shape = CircleShape,
             )
             .padding(horizontal = 12.dp, vertical = 5.dp),
     ) {

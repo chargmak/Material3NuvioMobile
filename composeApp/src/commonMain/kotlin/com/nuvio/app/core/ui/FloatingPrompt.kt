@@ -1,5 +1,6 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.MutableTransitionState
@@ -16,11 +17,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.FilledIconButton
@@ -44,7 +43,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -168,9 +166,8 @@ fun NuvioFloatingPrompt(
             Surface(
                 modifier = Modifier.onSizeChanged { promptHeightPx = it.height },
                 shape = tokens.shapes.card,
-                color = tokens.colors.surfacePopover,
-                tonalElevation = tokens.elevation.playerControls,
-                shadowElevation = tokens.elevation.modal,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shadowElevation = NuvioTokens.Space.s6,
             ) {
                 Column(
                     modifier = Modifier.padding(tokens.spacing.cardPaddingCompact),
@@ -187,7 +184,7 @@ fun NuvioFloatingPrompt(
                             modifier = Modifier
                                 .size(width = NuvioTokens.Space.s56 - NuvioTokens.Space.s2, height = NuvioTokens.Space.s80 - NuvioTokens.Space.s2)
                                 .clip(tokens.shapes.compactCard)
-                                .background(tokens.colors.surfaceCard),
+                                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (imageUrl != null) {
@@ -206,12 +203,12 @@ fun NuvioFloatingPrompt(
                         ) {
                             Text(
                                 text = stringResource(Res.string.floating_prompt_continue_where_left_off),
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.labelMedium,
                                 color = tokens.colors.textMuted,
                             )
                             Text(
                                 text = title,
-                                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                                style = MaterialTheme.typography.titleMedium,
                                 color = tokens.colors.textPrimary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -226,44 +223,27 @@ fun NuvioFloatingPrompt(
                         }
 
                         Box(
-                            modifier = Modifier.size(NuvioTokens.Space.s40 + NuvioTokens.Space.s2),
+                            modifier = Modifier.size(NuvioTokens.Space.s48),
                             contentAlignment = Alignment.Center,
                         ) {
                             FilledIconButton(
                                 onClick = actionWithHaptic,
-                                modifier = Modifier.size(NuvioTokens.Space.s40 + NuvioTokens.Space.s2),
+                                modifier = Modifier.size(NuvioTokens.Space.s48),
                                 shape = tokens.shapes.avatar,
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.PlayArrow,
                                     contentDescription = actionLabel,
-                                    modifier = Modifier.size(tokens.icons.md),
+                                    modifier = Modifier.size(tokens.icons.lg),
                                 )
                             }
                         }
                     }
 
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(tokens.shapes.chip)
-                            .background(tokens.colors.playerTimelineTrack)
-                            .height(NuvioTokens.Space.s8)
-                            .padding(tokens.borders.thin),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(progressFraction.coerceIn(0f, 1f))
-                                .height(NuvioTokens.Space.s6)
-                                .clip(tokens.shapes.chip),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .matchParentSize()
-                                    .background(tokens.colors.playerTimelineFill),
-                            )
-                        }
-                    }
+                    LinearProgressIndicator(
+                        progress = { progressFraction.coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
         }

@@ -374,13 +374,13 @@ internal fun SubtitleColorDialog(
                             modifier = Modifier.size(28.dp),
                             shape = RoundedCornerShape(8.dp),
                             color = if (color.alpha == 0f) {
-                                MaterialTheme.colorScheme.surface
+                                MaterialTheme.colorScheme.surfaceContainer
                             } else {
                                 color
                             },
                             border = BorderStroke(
                                 1.dp,
-                                MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+                                MaterialTheme.colorScheme.outlineVariant,
                             ),
                         ) {}
                     },

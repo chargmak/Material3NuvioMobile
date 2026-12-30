@@ -51,7 +51,6 @@ import com.nuvio.app.core.ui.NuvioModalBottomSheet
 import com.nuvio.app.core.ui.NuvioStatusModal
 import com.nuvio.app.core.ui.dismissNuvioBottomSheet
 import com.nuvio.app.core.ui.nuvio
-import com.nuvio.app.core.ui.SurfaceEdge
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.features.membership.MemberAccessRepository
 import kotlinx.coroutines.launch
@@ -160,7 +159,6 @@ private fun AppIconPickerDialog(
                 .widthIn(max = tokens.components.dialogMaxWidth),
             shape = tokens.shapes.dialog,
             color = tokens.colors.surfaceDialog,
-            border = BorderStroke(tokens.borders.thin, SurfaceEdge),
         ) {
             AppIconPickerContent(
                 state = state,
@@ -198,7 +196,6 @@ private fun AppIconPickerContent(
             text = stringResource(Res.string.settings_appearance_app_icon_sheet_title),
             style = MaterialTheme.typography.headlineSmall,
             color = tokens.colors.textPrimary,
-            fontWeight = FontWeight.SemiBold,
         )
 
         if (state.changeFailed) {
@@ -206,13 +203,13 @@ private fun AppIconPickerContent(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = tokens.shapes.compactCard,
-                color = tokens.colors.danger.copy(alpha = 0.12f),
+                color = MaterialTheme.colorScheme.errorContainer,
             ) {
                 Text(
                     text = stringResource(Res.string.settings_appearance_app_icon_change_failed),
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = tokens.colors.danger,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
                 )
             }
         }
@@ -260,10 +257,6 @@ private fun AppIconChoice(
         enabled = enabled,
         shape = tokens.shapes.compactCard,
         color = if (selected) tokens.colors.overlaySelected else tokens.colors.surfaceCard,
-        border = BorderStroke(
-            width = if (selected) tokens.borders.medium else tokens.borders.hairline,
-            color = if (selected) tokens.colors.borderSelected else tokens.colors.borderSubtle,
-        ),
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
@@ -310,7 +303,6 @@ private fun AppIconChoice(
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (selected) tokens.colors.textPrimary else tokens.colors.textSecondary,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             )
         }
     }

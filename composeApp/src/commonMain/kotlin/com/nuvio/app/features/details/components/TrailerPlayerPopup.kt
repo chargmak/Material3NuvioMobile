@@ -176,7 +176,7 @@ fun TrailerPlayerPopup(
                 onRetry = onRetry,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .aspectRatio(16f / 9f),
             )
         }

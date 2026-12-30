@@ -186,7 +186,7 @@ internal fun TabletStreamsLayout(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(24.dp))
+                        .clip(RoundedCornerShape(28.dp))
                         .hazeEffect(state = hazeState) {
                             inputScale = HazeInputScale.Fixed(0.66f)
                             blurRadius = 56.dp
@@ -264,9 +264,9 @@ private fun TabletMovieInfoPanel(
         } else if (title.isNotBlank()) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.displayLarge.copy(
+                style = MaterialTheme.typography.headlineLarge.copy(
                     fontSize = 32.sp,
-                    fontWeight = FontWeight.Black,
+                    fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                     shadow = Shadow(
                         color = Color.Black.copy(alpha = 0.8f),
@@ -328,9 +328,9 @@ private fun TabletEpisodeInfoPanel(
         } else {
             Text(
                 text = showTitle,
-                style = MaterialTheme.typography.displayMedium.copy(
+                style = MaterialTheme.typography.headlineMedium.copy(
                     fontSize = 28.sp,
-                    fontWeight = FontWeight.Black,
+                    fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.5).sp,
                     shadow = textShadow,
                 ),
@@ -398,8 +398,8 @@ private fun ActiveScrapersStatusBlock(
             activeScrapers.forEach { addonName ->
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .padding(horizontal = 8.dp, vertical = 3.dp),
                 ) {
                     Text(

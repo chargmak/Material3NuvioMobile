@@ -249,7 +249,7 @@ private fun MediaServerSettingsBody(
             shape = tokens.shapes.button,
             colors = ButtonDefaults.buttonColors(
                 containerColor = tokens.colors.danger,
-                contentColor = tokens.colors.textInverse,
+                contentColor = tokens.colors.onDanger,
             ),
         ) {
             Text(
