@@ -1,5 +1,8 @@
 package com.nuvio.app.features.player
 
+import kotlin.math.abs
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -153,29 +156,35 @@ internal fun PlayerTimeline(
                             val trackHeight = trackThickness.toPx()
                             val trackOrigin = Offset(0f, 35.dp.toPx() - trackHeight / 2)
                             val radius = CornerRadius(trackHeight / 2)
-                            drawRoundRect(
-                                color = Color.White.copy(alpha = 0.3f),
-                                topLeft = trackOrigin,
-                                size = Size(size.width, trackHeight),
-                                cornerRadius = radius,
-                            )
-                            drawRoundRect(
-                                color = accent.copy(alpha = 0.35f),
-                                topLeft = trackOrigin,
-                                size = Size(size.width * bufferedFraction, trackHeight),
-                                cornerRadius = radius,
-                            )
+                            val handleWidth = 4.dp.toPx()
+                            val handleHeight = trackHeight + 14.dp.toPx()
+                            val handleX = (size.width * (state.value / rangeEnd).coerceIn(0f, 1f))
+                                .coerceIn(handleWidth / 2, size.width - handleWidth / 2)
+                            val gap = handleWidth / 2 + 4.dp.toPx()
+                            fun segment(brush: Brush, from: Float, to: Float) {
+                                if (to <= from) return
+                                drawRoundRect(
+                                    brush = brush,
+                                    topLeft = Offset(from, trackOrigin.y),
+                                    size = Size(to - from, trackHeight),
+                                    cornerRadius = radius,
+                                )
+                            }
+                            segment(SolidColor(Color.White.copy(alpha = 0.3f)), handleX + gap, size.width)
+                            segment(SolidColor(accent.copy(alpha = 0.35f)), handleX + gap, size.width * bufferedFraction)
+                            segment(accentBrush, 0f, handleX - gap)
                             drawRoundRect(
                                 brush = accentBrush,
-                                topLeft = trackOrigin,
-                                size = Size(size.width * (state.value / rangeEnd).coerceIn(0f, 1f), trackHeight),
-                                cornerRadius = radius,
+                                topLeft = Offset(handleX - handleWidth / 2, 35.dp.toPx() - handleHeight / 2),
+                                size = Size(handleWidth, handleHeight),
+                                cornerRadius = CornerRadius(handleWidth / 2),
                             )
                             if (durationMs > 0L) {
                                 val markWidth = 2.dp.toPx()
                                 chapters.forEach { chapter ->
                                     val fraction = chapter.startMs / rangeEnd
                                     if (fraction <= 0f || fraction >= 1f) return@forEach
+                                    if (abs(size.width * fraction - handleX) < gap) return@forEach
                                     drawRect(
                                         color = Color.Black.copy(alpha = 0.6f),
                                         topLeft = Offset(size.width * fraction - markWidth / 2f, trackOrigin.y),

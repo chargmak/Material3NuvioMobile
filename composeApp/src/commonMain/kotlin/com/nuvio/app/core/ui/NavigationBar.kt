@@ -323,11 +323,12 @@ fun NuvioClassicNavigationBar(
     modifier: Modifier = Modifier,
     content: @Composable NuvioNavigationBarScope.() -> Unit,
 ) {
-    ShortNavigationBar(
-        modifier = modifier.fillMaxWidth(),
-        windowInsets = nuvioBottomNavigationBarInsets(),
-    ) {
-        NuvioClassicNavigationBarScope.content()
+    // The Box keeps a fixed width from reaching the bar as a minimum: it would pass that on to its
+    // items, and the first one would then fill the whole bar.
+    Box(modifier.fillMaxWidth()) {
+        ShortNavigationBar(windowInsets = nuvioBottomNavigationBarInsets()) {
+            NuvioClassicNavigationBarScope.content()
+        }
     }
 }
 

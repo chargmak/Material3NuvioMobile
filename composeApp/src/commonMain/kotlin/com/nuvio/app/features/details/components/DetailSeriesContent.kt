@@ -488,7 +488,6 @@ private fun SeasonViewModeToggle(
             },
             style = MaterialTheme.typography.labelLarge.copy(
                 fontSize = sizing.seasonToggleTextSize,
-                fontWeight = FontWeight.SemiBold,
             ),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -700,10 +699,7 @@ private fun SeasonPosterButton(
         }
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontSize = sizing.seasonChipTextSize,
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-            ),
+            style = MaterialTheme.typography.labelLarge.copy(fontSize = sizing.seasonChipTextSize),
             color = if (isSelected) {
                 MaterialTheme.colorScheme.onBackground
             } else {

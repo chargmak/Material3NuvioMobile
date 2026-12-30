@@ -38,11 +38,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalLayoutDirection
 import coil3.compose.AsyncImage
 import com.nuvio.app.core.ui.platformPhysicalTopInset
@@ -265,9 +263,6 @@ private fun TabletMovieInfoPanel(
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineLarge.copy(
-                    fontSize = 32.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.5).sp,
                     shadow = Shadow(
                         color = Color.Black.copy(alpha = 0.8f),
                         offset = Offset(0f, 2f),
@@ -283,7 +278,6 @@ private fun TabletMovieInfoPanel(
             Text(
                 text = stringResource(Res.string.streams_no_metadata),
                 style = MaterialTheme.typography.bodyLarge.copy(
-                    fontSize = 16.sp,
                     fontStyle = FontStyle.Italic,
                 ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -329,9 +323,6 @@ private fun TabletEpisodeInfoPanel(
             Text(
                 text = showTitle,
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.5).sp,
                     shadow = textShadow,
                 ),
                 color = MaterialTheme.colorScheme.onBackground,
@@ -351,12 +342,7 @@ private fun TabletEpisodeInfoPanel(
                     ?: episodeTitle?.takeIf { it.isNotBlank() }
                     ?: stringResource(Res.string.streams_episode_fallback_title),
             ),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontSize = 16.sp,
-                lineHeight = 24.sp,
-                fontWeight = FontWeight.SemiBold,
-                shadow = textShadow,
-            ),
+            style = MaterialTheme.typography.titleMedium.copy(shadow = textShadow),
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.95f),
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -382,10 +368,7 @@ private fun ActiveScrapersStatusBlock(
     ) {
         Text(
             text = stringResource(Res.string.streams_active_scrapers),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-            ),
+            style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
         )
         Spacer(modifier = Modifier.height(6.dp))
@@ -405,10 +388,7 @@ private fun ActiveScrapersStatusBlock(
                     Text(
                         text = addonName,
                         modifier = Modifier.shimmer(),
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Normal,
-                        ),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                     )

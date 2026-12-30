@@ -63,7 +63,7 @@ fun MenuItem(
             .fillMaxWidth()
             .padding(horizontal = NuvioTokens.Space.s4)
             .clip(tokens.shapes.compactCard)
-            .background(if (selected) MaterialTheme.colorScheme.tertiaryContainer else Color.Transparent)
+            .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(NuvioTokens.Space.s12),
         horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
@@ -75,7 +75,7 @@ fun MenuItem(
             style = MaterialTheme.typography.labelLarge,
             color = when {
                 !enabled -> tokens.colors.textDisabled
-                selected -> MaterialTheme.colorScheme.onTertiaryContainer
+                selected -> MaterialTheme.colorScheme.onSecondaryContainer
                 else -> tokens.colors.textPrimary
             },
             maxLines = 1,
@@ -85,7 +85,7 @@ fun MenuItem(
             Icon(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(tokens.icons.md),
             )
         }

@@ -34,7 +34,8 @@ internal fun buildMaterialColorScheme(seed: Color, amoled: Boolean): ColorScheme
         secondary = Color(scheme.secondary),
         onSecondary = Color(scheme.onSecondary),
         secondaryContainer = Color(scheme.secondaryContainer),
-        onSecondaryContainer = Color(scheme.onSecondaryContainer),
+        // SchemeContent settles for a dim on-color; tone 90 is the M3 baseline and reads better on artwork.
+        onSecondaryContainer = Color(scheme.secondaryPalette.tone(90)),
         tertiary = Color(scheme.tertiary),
         onTertiary = Color(scheme.onTertiary),
         tertiaryContainer = Color(scheme.tertiaryContainer),

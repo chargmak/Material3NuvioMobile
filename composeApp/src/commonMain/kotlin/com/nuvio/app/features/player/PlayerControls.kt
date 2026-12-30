@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -634,6 +635,7 @@ private fun SideControlButton(
     Box(
         modifier = Modifier
             .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.35f))
             .clickable(onClick = onClick)
             .padding(metrics.sideButtonPadding),
         contentAlignment = Alignment.Center,
@@ -657,10 +659,16 @@ internal fun PlayPauseControlButton(
     val playPausePainter = appIconPainter(
         if (isPlaying) AppIconResource.PlayerPause else AppIconResource.PlayerPlay,
     )
+    val cornerPercent by animateIntAsState(
+        targetValue = if (isPlaying) 32 else 50,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "playPauseCorner",
+    )
 
     Box(
         modifier = Modifier
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(cornerPercent))
+            .background(if (isBuffering) Color.Transparent else MaterialTheme.colorScheme.primary)
             .clickable(onClick = onClick)
             .padding(metrics.playButtonPadding),
         contentAlignment = Alignment.Center,
@@ -677,7 +685,7 @@ internal fun PlayPauseControlButton(
                 } else {
                     stringResource(Res.string.detail_btn_play)
                 },
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(metrics.playIconSize),
             )
         }
