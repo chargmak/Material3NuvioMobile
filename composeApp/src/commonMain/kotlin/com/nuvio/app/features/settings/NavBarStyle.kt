@@ -18,7 +18,10 @@ enum class NavBarStyle(
     ;
 
     companion object {
+        /** The Material 3 navigation bar. A style the user picked is stored and wins over it. */
+        val Default = CLASSIC
+
         fun fromKey(key: String?): NavBarStyle =
-            entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: ADAPTIVE
+            entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: Default
     }
 }

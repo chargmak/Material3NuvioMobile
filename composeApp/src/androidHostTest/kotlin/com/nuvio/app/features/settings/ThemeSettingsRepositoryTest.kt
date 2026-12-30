@@ -54,6 +54,17 @@ class ThemeSettingsRepositoryTest {
     }
 
     @Test
+    fun navigationBarDefaultsToMaterialAndKeepsAStoredFloatingStyle() {
+        ThemeSettingsRepository.ensureLoaded()
+        assertEquals(NavBarStyle.CLASSIC, ThemeSettingsRepository.navBarStyle.value)
+
+        ThemeSettingsStorage.saveNavBarStyle(NavBarStyle.ADAPTIVE.key)
+        ThemeSettingsRepository.clearLocalState()
+        ThemeSettingsRepository.ensureLoaded()
+        assertEquals(NavBarStyle.ADAPTIVE, ThemeSettingsRepository.navBarStyle.value)
+    }
+
+    @Test
     fun nonMembersCanSaveAndReloadASolidCustomTheme() {
         val colors = CustomThemeColors.solid(0x2255AA)
 

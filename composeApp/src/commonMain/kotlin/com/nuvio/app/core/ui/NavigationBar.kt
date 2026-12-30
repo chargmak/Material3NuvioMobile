@@ -1,5 +1,6 @@
 package com.nuvio.app.core.ui
 
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.ui.draw.shadow
@@ -381,7 +382,13 @@ private object NuvioClassicNavigationBarScope : NuvioNavigationBarScope {
         ShortNavigationBarItem(
             selected = selected,
             onClick = onClick,
-            icon = content,
+            icon = {
+                // Custom content may be larger than an icon; it must not push its label down.
+                Box(
+                    modifier = Modifier.height(NuvioTokens.Icon.lg).wrapContentHeight(unbounded = true),
+                    contentAlignment = Alignment.Center,
+                ) { content() }
+            },
             label = label?.let { { Text(text = it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
             modifier = modifier,
         )
